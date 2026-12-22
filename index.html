@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遠傳官網 AI 流程原型｜未登入／登入</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#222;background:#f5f6f8}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.proto{background:#17202a;color:#fff;padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.proto b{margin-right:auto}.proto button{border:1px solid #ffffff66;background:transparent;color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}.proto button.on{background:#fff;color:#17202a;font-weight:800}
+.top{background:#fff;border-bottom:1px solid #e3e6eb;position:sticky;top:0;z-index:20}.topin{max-width:1220px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:30px}.logo{color:#e60012;font-size:30px;font-weight:900;letter-spacing:1px}.logo small{display:block;color:#555;font-size:10px;letter-spacing:2px}nav{display:flex;gap:26px;font-size:16px}nav b{color:#e60012}.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}.search{color:#555}.loginbtn{border:1px solid #bbb;background:#fff;border-radius:999px;padding:8px 17px;cursor:pointer}.member{background:#17202a;color:#fff;border-radius:999px;padding:8px 15px}
+.subnav{background:#fff;border-bottom:1px solid #edf0f3}.subin{max-width:1220px;margin:auto;padding:0 20px;display:flex;gap:26px;overflow:auto}.subin span{padding:13px 2px;white-space:nowrap;color:#555}.subin .on{color:#e60012;border-bottom:3px solid #e60012;font-weight:800}
+.hero{background:linear-gradient(105deg,#fff 0%,#fff1f3 48%,#ffd9df 100%)}.heroin{max-width:1220px;margin:auto;padding:48px 20px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}.kicker{color:#e60012;font-weight:900}.hero h1{font-size:48px;line-height:1.15;margin:10px 0}.hero p{font-size:18px;color:#555;line-height:1.6}.hero-card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 16px 42px #0002}.hero-card .num{font-size:42px;color:#e60012;font-weight:900}
+.wrap{max-width:1220px;margin:auto;padding:30px 20px 100px}.crumb{color:#777;font-size:14px}.flow{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}.step{background:#fff;border:1px solid #dde3ea;border-radius:999px;padding:8px 13px;color:#5c6672}.step.on{background:#17202a;color:#fff;font-weight:800}.step.done{background:#e8f6ee;color:#087f3f;border-color:#a9d8ba}
+.tabs{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}.tab{padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #ddd}.tab.on{background:#222;color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.plan{background:#fff;border:1px solid #e1e6ee;border-radius:18px;padding:23px;position:relative}.plan.hot{border:2px solid #e60012}.badge{position:absolute;top:-12px;left:18px;background:#e60012;color:#fff;padding:3px 11px;border-radius:999px;font-size:13px}.plan h2{margin:4px 0}.price{font-size:39px;font-weight:900}.price small{font-size:15px;color:#666}.plan ul{padding-left:20px;color:#444;line-height:1.75}.plan button,.primary,.secondary{width:100%;padding:13px;border-radius:11px;font-weight:800;cursor:pointer}.plan button,.primary{border:0;background:#e60012;color:#fff}.secondary{border:1px solid #ccd3de;background:#fff}
+.ai-strip{margin-top:24px;background:#17202a;color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}.ai-strip h2{margin:0 0 7px}.ai-strip p{margin:0;color:#d8dee7;line-height:1.6}.ai-strip button{border:0;background:#fff;color:#17202a;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer}
+.card{background:#fff;border:1px solid #e1e6ee;border-radius:20px;padding:24px}.section{display:none;margin-top:24px}.section.open{display:block}.chips{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 20px}.chip{border:1px solid #ccd3de;background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer}.chip.on{background:#e60012;color:#fff;border-color:#e60012}
+.result{border:2px solid #17202a}.big{font-size:42px;font-weight:900;color:#087f3f}.kv{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px dashed #d9dee6}.kv b{text-align:right}.small{font-size:13px;color:#77818d;line-height:1.6}.actions{display:grid;gap:10px;margin-top:16px}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:14px;padding:14px;line-height:1.6}.ok{background:#eaf7ef;border:1px solid #a9d8ba;border-radius:14px;padding:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:20px}.planline{display:flex;justify-content:space-between;gap:20px}.planline b{font-size:28px}.muted{color:#687482}.bars{display:grid;gap:14px;margin-top:22px}.barrow{display:grid;grid-template-columns:72px 1fr 76px;gap:12px;align-items:center}.track{height:14px;background:#edf0f4;border-radius:999px;overflow:hidden}.fill{height:100%;background:#e60012;border-radius:999px}.fill.light{background:#ff7a87}.avg{margin-top:18px;background:#fff3f4;border-radius:14px;padding:14px;line-height:1.55}
+.ai-card{border:2px solid #17202a;position:relative}.ai-card:before{content:"AI 資費健檢";position:absolute;top:-13px;left:20px;background:#17202a;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800}.ai-card h2{font-size:28px;line-height:1.35}
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.option{background:#fff;border:1px solid #dfe4ec;border-radius:18px;padding:20px}.option.rec{border:2px solid #087f3f}.tag{display:inline-block;background:#e8f6ee;color:#087f3f;font-weight:800;border-radius:999px;padding:4px 10px;font-size:13px}.option ul{padding-left:20px;color:#46525f;line-height:1.7}
+.emma{position:fixed;right:22px;bottom:22px;z-index:40;border:0;border-radius:999px;background:#fff;color:#222;padding:12px 17px;box-shadow:0 12px 34px #0004;cursor:pointer;font-weight:800}.emma span{display:block;font-size:11px;color:#777;font-weight:500}.emma-panel{position:fixed;right:22px;bottom:22px;width:min(390px,calc(100vw - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 70px #0005;z-index:50;display:none;overflow:hidden}.emma-panel.open{display:block}.emma-head{padding:17px 19px;border-bottom:1px solid #eee;display:flex}.emma-head button{margin-left:auto;border:0;background:#f1f3f6;border-radius:50%;width:32px;height:32px}.emma-body{padding:18px;line-height:1.65;background:#f7f8fa}
+.modal{position:fixed;inset:0;background:#0008;z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-card{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:28px}.modal-card h2{margin-top:0}.field{border:1px solid #ccd3de;border-radius:12px;padding:13px;color:#777;margin:12px 0}
+.explain{margin-top:28px;background:#17202a;color:#fff;border-radius:20px;padding:24px}.explain li{margin:8px 0;line-height:1.55}.hidden{display:none!important}.ask{margin-top:18px;background:#fff;border:1px solid #dfe4ec;border-radius:18px;padding:18px}.askrow{display:flex;gap:10px}.ask input{flex:1;border:1px solid #ccd3de;border-radius:999px;padding:13px 16px;font-size:15px}.ask button{border:0;background:#17202a;color:#fff;border-radius:999px;padding:0 20px;font-weight:800}.answer{display:none;margin-top:14px;background:#f7f8fa;border-radius:14px;padding:14px;line-height:1.65}
+@media(max-width:850px){nav{display:none}.heroin,.grid,.plans,.compare{grid-template-columns:1fr}.hero h1{font-size:35px}.ai-strip{grid-template-columns:1fr}.barrow{grid-template-columns:58px 1fr 68px}}
+</style></head><body>
+<div class="proto"><b>原型流程切換（正式官網不會顯示）</b><button id="btnOut" class="on" onclick="setMode('out')">未登入：5G 資費頁</button><button id="btnIn" onclick="setMode('in')">已登入：用量明細</button></div>
+<header class="top"><div class="topin"><div class="logo">遠傳<small>FAR EASTONE</small></div><nav><span>手機／裝置</span><b>資費方案</b><span>漫遊</span><span>優惠活動</span><span>寬頻／影音</span><span>客服支援</span></nav><div class="top-actions"><span class="search">⌕ 搜尋</span><button class="loginbtn" id="loginBtn" onclick="openLogin()">登入</button><span class="member hidden" id="memberBtn">已登入・示範帳戶</span></div></div></header>
+<div class="subnav"><div class="subin" id="subnav"></div></div>
+
+<div id="outView">
+<section class="hero"><div class="heroin"><div><div class="kicker">5G 資費方案</div><h1>5G 599 起<br>先算清楚，再申辦</h1><p>未登入時，AI 不假裝知道你的用量。它只在方案列表下方提供匿名試算，算月省、約期與總月租。</p></div><div class="hero-card"><div>本頁主推方案</div><div class="num">588 / 599 / 666</div><p>月租只差一點，約期、流量組成、贈品與總成本完全不同。</p></div></div></section>
+<main class="wrap">
+<div class="crumb">首頁 / 資費方案 / 5G 資費</div>
+<div class="flow"><span class="step on">1 未登入看方案</span><span class="step">2 匿名試算</span><span class="step">3 登入帶入用量</span><span class="step">4 個人比較</span><span class="step">5 條款／帳單預覽</span></div>
+<div class="tabs"><span class="tab on">5G 方案</span><span class="tab">4G 方案</span><span class="tab">學生方案</span><span class="tab">長青方案</span><span class="tab">續約優惠</span></div>
+<section class="plans">
+<article class="plan"><h2>5G 588</h2><div class="price">$588<small> /月</small></div><ul><li>12 個月起</li><li>每月 32GB</li><li>贈品二選一</li><li>降速條件需確認</li></ul><button onclick="startAnonymous()">算我每月省多少</button></article>
+<article class="plan hot"><span class="badge">主推</span><h2>5G 599</h2><div class="price">$599<small> /月</small></div><ul><li>24 個月</li><li>每月 24GB＋8GB</li><li>一次性 88GB</li><li>遠傳幣分期發放</li></ul><button onclick="startAnonymous()">算我每月省多少</button></article>
+<article class="plan"><h2>5G 666</h2><div class="price">$666<small> /月</small></div><ul><li>30 個月</li><li>每月 38GB</li><li>通話與影音權益較多</li><li>總月租最高</li></ul><button onclick="startAnonymous()">算我每月省多少</button></article>
+</section>
+<section class="ai-strip"><div><h2>不知道哪個方案適合你？</h2><p>先輸入目前月費與大約用量，AI 依本頁方案算月省與約期承諾。登入後可改用你的近三期實際用量。</p></div><button onclick="startAnonymous()">開始匿名試算</button></section>
+<section class="section" id="anonymous"><article class="card"><h2>匿名試算</h2><p class="muted">這是未登入流程：只能用你提供的數字，不能讀帳戶、合約或實際用量。</p>
+<h3>你目前每月電信費大約多少？</h3><div class="chips" id="currentChips"></div>
+<h3>你每月大約用多少行動網路？</h3><div class="chips" id="usageChips"></div>
+<h3>每月月租上限？</h3><div class="chips" id="budgetChips"></div>
+<h3>最長接受幾個月約期？</h3><div class="chips" id="termChips"></div>
+<div id="anonResult"></div></article></section>
+<section class="explain"><h2>未登入時，AI 出現在哪裡？</h2><ul><li>方案卡下方與比較區：使用者正在選方案時，直接算月省、總月租與排除理由。</li><li>右下角愛瑪保留：處理一般客服、漫遊、門市與真人轉接，不承擔主要資費決策。</li><li>登入不是一開始的門檻：先給匿名結果，再邀請登入用實際用量重算。</li></ul></section>
+</main></div>
+
+<div id="inView" class="hidden">
+<main class="wrap">
+<div class="crumb">我的帳戶 / 用量明細</div>
+<h1 style="font-size:38px;margin:8px 0 6px">你近三期最高用 21.4GB，目前方案可能買太高了</h1>
+<p class="muted" style="font-size:17px">已登入流程：系統讀取目前方案、近三期用量與合約狀態，AI 先給結論，再讓你比較、看條款與預覽帳單。</p>
+<div class="chips"><button class="chip" onclick="showIn('compare')">哪個方案適合我的用量？</button><button class="chip" onclick="choose('5G 599',599,24)">599 完整費用是多少？</button><button class="chip" onclick="showIn('preview')">換約後帳單會變多少？</button><button class="chip" onclick="toggleEmma(true)">找真人確認</button></div>
+<div class="flow"><span class="step done">1 未登入看方案</span><span class="step done">2 匿名試算</span><span class="step done">3 登入帶入用量</span><span class="step on">4 個人比較</span><span class="step">5 條款／帳單預覽</span></div>
+<section class="grid">
+<article class="card"><h2>目前方案與近三期用量</h2><div class="planline"><div><div class="muted">目前方案</div><b>5G 799</b></div><div style="text-align:right"><div class="muted">每月月租</div><b>$799</b></div></div>
+<div class="bars"><div class="barrow"><span>9 月</span><div class="track"><div class="fill light" style="width:46%"></div></div><b>16.8 GB</b></div><div class="barrow"><span>10 月</span><div class="track"><div class="fill" style="width:58%"></div></div><b>21.4 GB</b></div><div class="barrow"><span>11 月</span><div class="track"><div class="fill light" style="width:50%"></div></div><b>18.1 GB</b></div></div>
+<div class="avg"><b>近三期平均 18.8 GB，最高 21.4 GB。</b><br>目前方案流量明顯高於實際用量；是否降資費，還要一起看通話、熱點、合約與優惠條件。</div>
+<p class="small">示範帳戶資料。正式版由登入身分讀取用量、合約、帳單與可申辦方案。</p><details><summary><b>AI 用了哪些資料？</b></summary><p class="small">目前方案、近三期用量、合約狀態與可申辦方案。正式版應顯示資料來源與更新時間，並提供關閉個人化推薦的入口。</p></details></article>
+<article class="card ai-card"><h2>你可能不用買到 799</h2><p>依近三期最高用量 21.4GB，599 方案的 32GB 仍有約 10GB 餘裕。先比較容量、月付與約期，再決定要不要換。</p><div class="big">每月少付 $200</div><p class="small">799 → 599 的月租差。尚未計入合約、預繳、贈品、遠傳幣與其他帳單項目。</p><div class="actions"><button class="primary" onclick="showIn('compare')">用我的用量比較方案</button><button class="secondary" onclick="choose('5G 599',599,24)">先看判斷依據</button></div></article>
+</section>
+<section class="section" id="compare"><h2>用你的近三期用量比較</h2><div class="compare">
+<article class="option"><span class="tag">承諾最低</span><h3>5G 588</h3><div class="price">$588<small>/月</small></div><ul><li>每月 32GB，高於最高用量 21.4GB</li><li>12 個月起，總月租 $7,056</li><li>每月比目前少 $211</li><li>贈品與降速條件需再確認</li></ul><button class="secondary" onclick="choose('5G 588',588,12)">看完整費用</button></article>
+<article class="option rec"><span class="tag">容量與約期平衡</span><h3>5G 599</h3><div class="price">$599<small>/月</small></div><ul><li>每月 24GB＋8GB，共 32GB</li><li>24 個月，總月租 $14,376</li><li>每月比目前少 $200</li><li>88GB 與遠傳幣有發放／效期條件</li></ul><button class="primary" onclick="choose('5G 599',599,24)">看完整費用</button></article>
+<article class="option"><span class="tag">不建議只為流量升級</span><h3>5G 666</h3><div class="price">$666<small>/月</small></div><ul><li>每月 38GB，遠高於實際用量</li><li>30 個月，總月租 $19,980</li><li>每月比目前少 $133</li><li>除非需要通話或影音權益，否則多綁約</li></ul><button class="secondary" onclick="choose('5G 666',666,30)">看完整費用</button></article>
+</div>
+<div class="ask"><h3 style="margin-top:0">還想追問？</h3><p class="muted">對話框保留在比較結果下方，帶著你的用量與已選方案回答，不用重新描述。</p><div class="askrow"><input id="followQ" placeholder="例如：如果下個月用到 35GB 呢？"><button onclick="followAnswer()">詢問 AI</button></div><div class="answer" id="followA"></div></div>
+</section>
+<section class="section" id="terms"><article class="card"><h2 id="termsTitle">判斷依據與完整費用</h2><div id="termsBody"></div><div class="actions"><button class="primary" onclick="showIn('preview')">預覽換約後帳單</button><button class="secondary" onclick="showIn('compare')">回到方案比較</button></div></article></section>
+<section class="section" id="preview"><article class="card"><h2>換約後帳單預覽</h2><div class="warn"><b>模擬預覽，尚未變更門號。</b> 正式申辦前會重新驗證資格、合約、預繳與優惠，並要求你明確同意。</div><div id="previewBody" style="margin-top:16px"></div><div class="actions"><button class="primary" onclick="alert('原型到此為止：正式版才進入資格驗證與申辦同意。')">確認資格後再申辦</button><button class="secondary" onclick="showIn('compare')">再比較其他方案</button></div></article></section>
+<section class="explain"><h2>已登入時，AI 出現在哪裡？</h2><ul><li>用量明細、帳單、合約到期與續約頁：使用者已經在看自己的資料，AI 直接給個人結論。</li><li>比較卡、條款卡、帳單預覽接成流程，不要求使用者在小聊天框裡重講需求。</li><li>右下角愛瑪仍可追問或轉真人，但要帶入已選方案與比較摘要。</li></ul></section>
+</main></div>
+
+<button class="emma" id="emmaBtn" onclick="toggleEmma(true)">愛瑪客服<span>一般問題・轉真人</span></button>
+<aside class="emma-panel" id="emmaPanel"><div class="emma-head"><div><b>愛瑪客服</b><div class="small">右下角保留給一般客服與真人轉接</div></div><button onclick="toggleEmma(false)">×</button></div><div class="emma-body">我可以協助漫遊、門市、申辦進度與一般問題。<br><br>資費比較請使用頁面內的試算／健檢卡，因為那裡能同時顯示方案、用量、條款與帳單預覽；小聊天框不適合並排比較。<div class="actions"><button class="secondary" onclick="toggleEmma(false);document.getElementById('outView').classList.contains('hidden')?showIn('compare'):startAnonymous()">回到資費比較</button><button class="secondary" onclick="alert('原型：正式版轉真人時帶入目前頁面、已選方案與比較摘要。')">轉真人客服</button></div></div></aside>
+
+<div class="modal" id="loginModal"><div class="modal-card"><h2>登入遠傳帳戶</h2><p class="muted">登入後，匿名試算會改用你的近三期實際用量、目前方案與合約狀態重算，不用重新輸入。</p><div class="field">手機號碼（原型不輸入）</div><div class="field">密碼／驗證碼（原型不輸入）</div><div class="actions"><button class="primary" onclick="finishLogin()">模擬登入並帶入用量</button><button class="secondary" onclick="closeLogin()">先不要登入</button></div></div></div>
+
+<script>
+let anon={current:799,usage:30,budget:700,term:24},selected={name:'5G 599',fee:599,term:24};
+function setMode(mode){
+ const out=mode==='out';
+ document.getElementById('outView').classList.toggle('hidden',!out);
+ document.getElementById('inView').classList.toggle('hidden',out);
+ document.getElementById('btnOut').classList.toggle('on',out);
+ document.getElementById('btnIn').classList.toggle('on',!out);
+ document.getElementById('loginBtn').classList.toggle('hidden',!out);
+ document.getElementById('memberBtn').classList.toggle('hidden',out);
+ document.getElementById('subnav').innerHTML=out?'<span class="on">5G 資費</span><span>4G 資費</span><span>學生方案</span><span>長青方案</span><span>續約優惠</span><span>資費試算</span>':'<span>我的帳戶</span><span class="on">用量明細</span><span>帳單查詢</span><span>合約資訊</span><span>續約優惠</span><span>遠傳幣</span>';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function chips(id,items,key){const box=document.getElementById(id);box.innerHTML='';items.forEach(([label,val])=>{const b=document.createElement('button');b.className='chip'+(anon[key]===val?' on':'');b.textContent=label;b.onclick=()=>{anon[key]=val;chips(id,items,key);anonResult()};box.appendChild(b)})}
+function startAnonymous(){const el=document.getElementById('anonymous');el.classList.add('open');chips('currentChips',[['約 499 元',499],['約 799 元',799],['約 999 元',999],['1,200 元以上',1200]],'current');chips('usageChips',[['10GB 以下',10],['約 30GB',30],['50GB 以上',50]],'usage');chips('budgetChips',[['600 元內',600],['700 元內',700],['不限',9999]],'budget');chips('termChips',[['12 個月',12],['24 個月',24],['30 個月可接受',30]],'term');anonResult();el.scrollIntoView({behavior:'smooth'})}
+function anonResult(){
+ const plans=[{name:'5G 588',fee:588,term:12,data:32},{name:'5G 599',fee:599,term:24,data:32},{name:'5G 666',fee:666,term:30,data:38}];
+ const eligible=plans.filter(p=>p.fee<=anon.budget&&p.term<=anon.term);const rec=eligible.find(p=>p.data>=Math.min(anon.usage,32))||eligible[0]||plans[0];const diff=anon.current-rec.fee;const excluded=plans.filter(p=>p!==rec).map(p=>p.name+(p.fee>anon.budget?' 超過月租上限':p.term>anon.term?' 約期太長':' 承諾較高')).join('；');
+ document.getElementById('anonResult').innerHTML=`<div class="card result"><div class="big">${diff>0?'每月約省 $'+diff:diff<0?'每月約多付 $'+Math.abs(diff):'月租大致相同'}</div><p>依你輸入的目前月費 $${anon.current}、用量約 ${anon.usage}GB、月租上限 $${anon.budget===9999?'不限':anon.budget}、最長 ${anon.term} 個月，本頁先看 ${rec.name}：$${rec.fee}／月、${rec.term} 個月、總月租 $${(rec.fee*rec.term).toLocaleString()}。</p><p><b>其他方案：</b>${excluded}。</p><p class="small">這是匿名估算，尚未讀取實際用量、合約、資格、預繳與贈品條件。金額由同一份結構化資費資料計算，比較、條款與預覽不得出現不同價格。登入後會用近三期用量重算。</p><div class="actions"><button class="primary" onclick="openLogin()">登入，用我的實際用量重算</button><button class="secondary" onclick="alert('原型：正式版帶著匿名條件進入申辦，登入／驗證在申辦步驟完成。')">不登入，先看申辦條件</button></div></div>`;
+}
+function openLogin(){document.getElementById('loginModal').classList.add('open')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
+function finishLogin(){closeLogin();setMode('in')}
+function showIn(id){document.querySelectorAll('#inView .section').forEach(s=>s.classList.remove('open'));const el=document.getElementById(id);el.classList.add('open');if(id==='terms')renderTerms();if(id==='preview')renderPreview();el.scrollIntoView({behavior:'smooth'})}
+function choose(name,fee,term){selected={name,fee,term};showIn('terms')}
+function renderTerms(){const save=799-selected.fee,total=selected.fee*selected.term;document.getElementById('termsTitle').textContent=selected.name+'｜判斷依據與完整費用';document.getElementById('termsBody').innerHTML=`<div class="ok"><b>容量判斷：</b>近三期最高 21.4GB；${selected.name} 每月流量高於最高用量。正式版還要檢查熱點、通話與尖峰月份。</div><div class="kv"><span>目前月租</span><b>$799</b></div><div class="kv"><span>${selected.name} 月租</span><b>$${selected.fee}</b></div><div class="kv"><span>每月差額</span><b>少付 $${save}</b></div><div class="kv"><span>約期／總月租</span><b>${selected.term} 個月／$${total.toLocaleString()}</b></div><div class="kv"><span>贈品／遠傳幣</span><b>不折抵月租，另列效期與條件</b></div><div class="kv"><span>尚未確認</span><b>合約、預繳、資格、其他帳單項目</b></div><p class="small">報價來源：結構化資費資料（原型版本 2026-12-21）。比較卡、條款卡與帳單預覽共用同一筆報價；AI 只負責理解追問與解釋，不得自行生成金額。</p>`}
+function renderPreview(){const save=799-selected.fee;document.getElementById('previewBody').innerHTML=`<div class="kv"><span>目前方案月租</span><b>$799</b></div><div class="kv"><span>預覽方案</span><b>${selected.name}</b></div><div class="kv"><span>預覽月租</span><b>$${selected.fee}</b></div><div class="kv"><span>每月預估差額</span><b>少付 $${save}</b></div><div class="kv"><span>約期承諾</span><b>${selected.term} 個月／總月租 $${(selected.fee*selected.term).toLocaleString()}</b></div><div class="kv"><span>門號狀態</span><b>尚未變更</b></div><p class="small">正式帳單還可能包含裝置分期、加值服務、折抵、預繳與按日計費，必須由計費系統試算。預覽沿用條款卡同一筆報價，申辦前若價格或資格改變，必須重新確認。</p>`}
+function followAnswer(){const q=document.getElementById('followQ').value.trim();const box=document.getElementById('followA');box.style.display='block';box.innerHTML=q.includes('35')?'<b>如果單月用到 35GB：</b>588／599 的 32GB 高速流量會不足，超過後依方案降速或需加購；666 的 38GB 可涵蓋，但要綁 30 個月。依你近三期最高 21.4GB，這是尖峰情境，不應只因偶爾一次就直接升級。':'<b>原型追問：</b>正式版會帶著目前方案、近三期用量與已選方案回答，並附條款來源；無法確認的金額或資格不猜測，改轉真人並帶上摘要。'}
+function toggleEmma(open){document.getElementById('emmaPanel').classList.toggle('open',open);document.getElementById('emmaBtn').style.display=open?'none':'block'}
+setMode('out');
+</script></body></html>

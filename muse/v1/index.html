@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遠傳官網 AI 形式原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#17202a;background:#f5f7fa}
+.top{background:#fff;border-bottom:1px solid #dde3ea;position:sticky;top:0;z-index:5}.topin{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:28px}
+.logo{font-weight:900;font-size:26px;color:#e60012;letter-spacing:1px}.logo span{color:#333;font-size:14px;margin-left:6px}
+nav{display:flex;gap:22px;color:#444;font-size:15px}.login{margin-left:auto;border:1px solid #ccc;background:#fff;border-radius:999px;padding:8px 16px}
+.hero{background:linear-gradient(120deg,#fff 0%,#ffe9ec 55%,#ffd7dd 100%)}.heroin{max-width:1180px;margin:auto;padding:54px 20px 42px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.kicker{color:#e60012;font-weight:800}.hero h1{font-size:46px;line-height:1.15;margin:10px 0}.hero p{font-size:18px;color:#555}
+.hero-card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 16px 40px #0002}.hero-card b{font-size:34px;color:#e60012}
+.wrap{max-width:1180px;margin:auto;padding:30px 20px 90px}.tabs{display:flex;gap:10px;margin-bottom:18px}.tab{padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #ddd}.tab.on{background:#222;color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.plan{background:#fff;border:1px solid #e1e6ee;border-radius:18px;padding:22px;position:relative}.plan.hot{border:2px solid #e60012}
+.badge{position:absolute;top:-12px;left:18px;background:#e60012;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}.price{font-size:38px;font-weight:900}.price small{font-size:15px;color:#666}
+.plan ul{padding-left:20px;color:#444}.plan button{width:100%;padding:12px;border:0;border-radius:10px;background:#e60012;color:#fff;font-weight:800}
+.note{color:#666;font-size:14px;margin-top:18px}
+.ai-entry{position:fixed;right:24px;bottom:24px;z-index:20;border:0;border-radius:999px;background:#17202a;color:#fff;padding:15px 20px;font-size:16px;font-weight:800;box-shadow:0 12px 30px #0004;cursor:pointer}
+.ai-entry span{display:block;font-size:12px;font-weight:500;opacity:.8}
+.panel{position:fixed;right:24px;bottom:24px;width:min(430px,calc(100vw - 32px));height:min(720px,calc(100vh - 48px));background:#fff;border-radius:22px;box-shadow:0 24px 70px #0005;z-index:30;display:none;flex-direction:column;overflow:hidden}
+.panel.open{display:flex}.phead{padding:18px 20px;border-bottom:1px solid #eee;display:flex;align-items:flex-start;gap:12px}.phead h2{margin:0;font-size:20px}.phead p{margin:3px 0 0;color:#777;font-size:13px}.close{margin-left:auto;border:0;background:#f1f3f6;width:34px;height:34px;border-radius:50%;font-size:18px}
+.body{padding:18px;overflow:auto;flex:1;background:#f7f8fa}.msg{background:#fff;border:1px solid #e5e8ee;border-radius:16px;padding:14px;margin-bottom:12px;line-height:1.55}.msg.user{background:#17202a;color:#fff;margin-left:56px}
+.tasks{display:grid;gap:10px}.task{text-align:left;background:#fff;border:1px solid #dfe4ec;border-radius:14px;padding:14px;cursor:pointer}.task b{display:block;font-size:16px}.task span{color:#666;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1px solid #ccd3de;background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}.chip.on{background:#e60012;color:#fff;border-color:#e60012}
+.result{border:2px solid #17202a}.result h3{margin:0 0 8px}.kv{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed #ddd}.kv b{text-align:right}
+.good{color:#087f3f;font-weight:800}.bad{color:#b00020;font-weight:800}.source{font-size:12px;color:#777;margin-top:10px}
+.actions{display:grid;gap:9px;margin-top:14px}.primary,.secondary{padding:12px;border-radius:10px;font-weight:800;cursor:pointer}.primary{border:0;background:#e60012;color:#fff}.secondary{border:1px solid #ccd3de;background:#fff}
+.inputbar{padding:14px;border-top:1px solid #eee;display:flex;gap:9px}.inputbar input{flex:1;border:1px solid #ccd3de;border-radius:999px;padding:12px 14px}.inputbar button{border:0;background:#17202a;color:#fff;border-radius:999px;padding:0 18px;font-weight:800}
+.explain{max-width:1180px;margin:0 auto 40px;padding:0 20px}.explainbox{background:#17202a;color:#fff;border-radius:20px;padding:24px}.explainbox li{margin:7px 0}
+@media(max-width:800px){nav{display:none}.heroin{grid-template-columns:1fr}.hero h1{font-size:34px}.plans{grid-template-columns:1fr}.panel{right:16px;bottom:16px}}
+</style></head><body>
+<header class="top"><div class="topin"><div class="logo">遠傳<span>FETnet 原型</span></div><nav><span>手機</span><span>資費</span><span>漫遊</span><span>優惠</span><span>客服</span></nav><button class="login">登入</button></div></header>
+<section class="hero"><div class="heroin"><div><div class="kicker">5G 資費</div><h1>5G 599 起<br>方案很多，先算清楚再申辦</h1><p>這是形式原型：官網頁面不自動彈窗，使用者需要時點右下角任務入口。</p></div><div class="hero-card"><div>本頁主推</div><b>588 / 599 / 666</b><p>月租只差一點，約期、流量組成、贈品與總成本完全不同。</p></div></div></section>
+<main class="wrap">
+<div class="tabs"><span class="tab on">5G 方案</span><span class="tab">4G 方案</span><span class="tab">學生方案</span><span class="tab">長青方案</span></div>
+<section class="plans">
+<article class="plan"><h2>5G 588</h2><div class="price">$588<small> /月</small></div><ul><li>12 個月起</li><li>每月 32GB</li><li>贈品二選一</li><li>降速條件需確認</li></ul><button onclick="openAI('tariff')">用 AI 算總成本</button></article>
+<article class="plan hot"><span class="badge">主推</span><h2>5G 599</h2><div class="price">$599<small> /月</small></div><ul><li>24 個月</li><li>每月 24GB＋8GB</li><li>一次性 88GB</li><li>遠傳幣分期發放</li></ul><button onclick="openAI('tariff')">用 AI 算總成本</button></article>
+<article class="plan"><h2>5G 666</h2><div class="price">$666<small> /月</small></div><ul><li>30 個月</li><li>每月 38GB</li><li>通話與影音權益較多</li><li>總月租最高</li></ul><button onclick="openAI('tariff')">用 AI 算總成本</button></article>
+</section>
+<p class="note">原型資料：2026-12-21 官網走查時的主推方案。正式版必須接結構化資費與活動資料，顯示來源與更新時間；贈品不直接折抵月租。</p>
+</main>
+<section class="explain"><div class="explainbox"><h2>這個原型在示範什麼形式？</h2><ul><li><b>不是進頁彈窗：</b>右下角固定任務入口，文字直接說能完成什麼。</li><li><b>不是萬能聊天：</b>先選資費比較、漫遊試算、帳單說明三個窄任務。</li><li><b>不是只給推薦：</b>結果同時顯示推薦理由、不推薦理由、總成本、條件與來源。</li><li><b>不是一開始要個資：</b>一般諮詢免登入；查個人帳單或申辦才登入。</li></ul></div></section>
+
+<button class="ai-entry" id="entry" onclick="openAI()">幫我算哪個最划算<span>資費比較・漫遊試算・帳單說明</span></button>
+<aside class="panel" id="panel" aria-label="遠傳 AI 原型">
+<div class="phead"><div><h2>遠傳 AI 任務助理</h2><p>免登入先諮詢；金額由規則計算，AI 只負責理解與解釋</p></div><button class="close" onclick="closeAI()">×</button></div>
+<div class="body" id="body"></div>
+<div class="inputbar"><input id="free" placeholder="也可以直接輸入問題"><button onclick="freeText()">送出</button></div>
+</aside>
+<script>
+const body=document.getElementById('body'),panel=document.getElementById('panel'),entry=document.getElementById('entry');
+let state={};
+function openAI(task){panel.classList.add('open');entry.style.display='none';if(task)start(task);else home()}
+function closeAI(){panel.classList.remove('open');entry.style.display='block'}
+function add(html,user=false){const d=document.createElement('div');d.className='msg'+(user?' user':'');d.innerHTML=html;body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
+function home(){body.innerHTML='';add('<b>你想先完成哪件事？</b><br>不用先登入，也不用自己想問題。');const t=document.createElement('div');t.className='tasks';t.innerHTML=`
+<button class="task" onclick="start('tariff')"><b>比較本頁 588 / 599 / 666</b><span>依用量、預算、約期算總成本</span></button>
+<button class="task" onclick="start('roaming')"><b>去日本漫遊怎麼買最划算</b><span>依天數與用量比較計日型、定量包</span></button>
+<button class="task" onclick="start('bill')"><b>帳單為什麼變高</b><span>先看常見原因；查個人明細才登入</span></button>`;body.appendChild(t)}
+function start(task){body.innerHTML='';state={task};
+ if(task==='tariff'){add('比較本頁方案',true);askTariff()}
+ if(task==='roaming'){add('去日本漫遊怎麼買最划算',true);askRoaming()}
+ if(task==='bill'){add('帳單為什麼變高',true);bill()}
+}
+function chips(title,items,key,next){add('<b>'+title+'</b>');const c=document.createElement('div');c.className='chips';items.forEach(([label,val])=>{const b=document.createElement('button');b.className='chip';b.textContent=label;b.onclick=()=>{state[key]=val;add(label,true);next()};c.appendChild(b)});body.appendChild(c)}
+function askTariff(){chips('你每月大約用多少行動網路？',[['10GB 以下',10],['約 30GB',30],['50GB 以上',50]],'usage',()=>chips('每月月租上限？',[['600 元內',600],['700 元內',700],['不限',9999]],'budget',()=>chips('最長接受幾個月約期？',[['12 個月',12],['24 個月',24],['30 個月可接受',30]],'term',tariffResult)))}
+function tariffResult(){
+ const plans=[
+ {name:'5G 588',fee:588,term:12,data:32,total:7056,note:'贈品二選一；降速條件官網未清楚揭露'},
+ {name:'5G 599',fee:599,term:24,data:32,total:14376,note:'24GB＋8GB；88GB 與遠傳幣有發放／效期條件'},
+ {name:'5G 666',fee:666,term:30,data:38,total:19980,note:'流量與權益較多，但約期與總月租最高'}];
+ const ok=plans.filter(p=>p.fee<=state.budget&&p.term<=state.term&&p.data>=Math.min(state.usage,32));
+ const rec=ok[0]||plans[0];
+ let rows=plans.map(p=>{const pass=p.fee<=state.budget&&p.term<=state.term;return `<div class="kv"><span>${p.name}｜${p.term}個月｜${p.data}GB</span><b>${pass?'<span class="good">符合</span>':'<span class="bad">排除</span>'}<br>總月租 $${p.total.toLocaleString()}</b></div><div class="source">${p.note}</div>`}).join('');
+ add(`<div class="result"><h3>結論：先看 ${rec.name}</h3><p>依你的用量、月租上限與約期，它是本頁三個方案中總承諾最低且符合條件的選項。贈品沒有折抵月租，因為效期與使用條件不同。</p>${rows}<div class="source">資料來源：遠傳官網 5G 資費頁（原型走查資料，2026-12-21）。正式版需即時讀取資費、活動與資格規則。</div><div class="actions"><button class="primary" onclick="loginWall('申辦 ${rec.name}')">帶著這個方案去申辦</button><button class="secondary" onclick="home()">換一個任務</button></div></div>`);
+}
+function askRoaming(){chips('去日本幾天？',[['3 天',3],['5 天',5],['10 天',10]],'days',()=>chips('每天大概怎麼用？',[['地圖、訊息為主',1],['社群、影片不少',2],['幾乎一直上網',3]],'level',roamingResult))}
+function roamingResult(){
+ const daily=state.days>=4?129*state.days:299*state.days;
+ const packs=[{gb:1,price:149},{gb:2,price:249},{gb:5,price:488},{gb:10,price:888},{gb:12,price:988}];
+ const need=state.days*state.level;const pack=packs.find(p=>p.gb>=need)||packs.at(-1);
+ const rec=daily<=pack.price?`計日型 ${state.days} 天`:`日本定量包 ${pack.gb}GB`;
+ const recPrice=Math.min(daily,pack.price);
+ add(`<div class="result"><h3>結論：${rec}，約 $${recPrice.toLocaleString()}</h3><p>依 ${state.days} 天、預估總用量約 ${need}GB 比較。計日型每日達 2GB 後降速至 512Kbps；定量包效期 15 天。</p><div class="kv"><span>日本計日型</span><b>$${daily.toLocaleString()}</b></div><div class="kv"><span>日本定量包 ${pack.gb}GB</span><b>$${pack.price.toLocaleString()}</b></div><div class="source">原型價格依遠傳公開漫遊頁查詢結果；正式版必須即時讀取活動價、適用身分與啟用規則。</div><div class="actions"><button class="primary" onclick="loginWall('申辦漫遊')">登入後申辦漫遊</button><button class="secondary" onclick="home()">換一個任務</button></div></div>`);
+}
+function bill(){add(`<b>未登入可以先排除常見原因：</b><ul><li>漫遊、國際通話或加值服務</li><li>免費試用結束開始收費</li><li>優惠到期、方案變更按比例收費</li><li>遠傳幣折抵達上限或已到期</li></ul><p>要指出「你的帳單哪一項增加」，需要登入讀取本期與上期明細。</p><div class="actions"><button class="primary" onclick="loginWall('查我的帳單差異')">登入查我的帳單差異</button><button class="secondary" onclick="add('略過登入後，只能提供自查步驟，不能猜測個人帳單原因。')">先不要登入</button></div>`)}
+function loginWall(action){add(action,true);add(`<b>這一步才需要登入。</b><br>登入後會帶入剛才選的條件，不用重講一次。原型不會真的登入或申辦。<div class="actions"><button class="primary" onclick="add('原型到此為止：正式版會進入遠傳登入，再回到申辦／帳單結果。')">模擬登入</button><button class="secondary" onclick="home()">返回任務選單</button></div>`)}
+function freeText(){const v=document.getElementById('free').value.trim();if(!v)return;document.getElementById('free').value='';add(v,true);if(v.includes('漫遊')||v.includes('日本'))askRoaming();else if(v.includes('帳單'))bill();else if(v.includes('599')||v.includes('588')||v.includes('方案'))askTariff();else add('原型只示範三個窄任務：資費比較、漫遊試算、帳單說明。正式版無法判斷時應轉真人並帶上對話摘要。')}
+</script></body></html>

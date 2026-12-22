@@ -1,0 +1,5742 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>遠傳 AI 訂閱省錢顧問</title><style>      :root {
+        --red: #e91327;
+        --ink: #20212b;
+        --muted: #666b79;
+        --line: #e5e6eb;
+        --rose: #fff1f2;
+        --shadow: 0 5px 22px #32213209, 0 2px 5px #33243303;
+        --green: #087455;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body {
+        margin: 0;
+        background: #f7f8fb;
+        color: var(--ink);
+        font:
+          16px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang TC',
+          'Microsoft JhengHei',
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a,
+      select,
+      summary {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      a {
+        transition:
+          background 0.18s,
+          color 0.18s,
+          box-shadow 0.18s,
+          transform 0.18s;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button:active,
+      .btn:active {
+        transform: scale(0.98);
+      }
+      :focus-visible {
+        outline: 3px solid #4479e4;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      b,
+      strong,
+      h1,
+      h2,
+      h3 {
+        font-weight: 700;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      .icon {
+        width: 1.23em;
+        height: 1.23em;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .row,
+      .between,
+      .btn,
+      .tag,
+      nav,
+      nav a,
+      .tools,
+      .login,
+      .link,
+      .hint,
+      .askhead,
+      .suggest,
+      .askbox,
+      .title,
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .red,
+      .link {
+        color: var(--red);
+      }
+      .muted,
+      small {
+        color: var(--muted);
+      }
+      small,
+      .small {
+        font-size: 14px;
+      }
+      .link {
+        font-weight: 600;
+      }
+      .link:hover,
+      button.hint:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .wrap {
+        width: min(1080px, 92%);
+        margin: auto;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: #fffffff7;
+        border-bottom: 1px solid #1c25300a;
+        backdrop-filter: blur(14px);
+      }
+      .bar {
+        width: min(1220px, 92%);
+        height: 76px;
+        margin: auto;
+        gap: clamp(36px, 5vw, 86px);
+      }
+      .logo img {
+        width: 109px;
+        display: block;
+      }
+      .bar,
+      nav {
+        display: flex;
+        align-items: center;
+      }
+      nav {
+        height: 100%;
+        gap: clamp(22px, 3vw, 44px);
+      }
+      nav a {
+        font-size: 16px;
+        font-weight: 600;
+        height: 100%;
+        position: relative;
+      }
+      nav a.active,
+      nav a:hover,
+      .tools button:hover {
+        color: var(--red);
+      }
+      nav a.active:after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 3px;
+        background: var(--red);
+        border-radius: 3px;
+      }
+      .tools {
+        margin-left: auto;
+        gap: 24px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .tools .icon {
+        width: 21px;
+        height: 21px;
+      }
+      .login {
+        border: 1px solid #d3d5dc;
+        padding: 8px 19px;
+        border-radius: 50px;
+      }
+      .tools .login:hover {
+        border-color: var(--red);
+      }
+      #menuToggle,
+      #mobileNav {
+        display: none;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        table-layout: fixed;
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 16px 22px;
+        vertical-align: top;
+        border-bottom: 1px solid #ebecef;
+        font-size: 15px;
+      }
+      th {
+        width: 20%;
+        font-weight: 550;
+        color: #626674;
+      }
+      td.best {
+        background: #fff6f6;
+      }
+      tr:first-child > * {
+        padding-top: 25px;
+        vertical-align: middle;
+      }
+      tr:last-child > * {
+        border: 0;
+        padding-bottom: 26px;
+      }
+      .compare h3 {
+        font-size: 23px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .compare .tag {
+        font-size: 12px;
+        padding: 2px 8px;
+      }
+      .compare .link {
+        font-size: 15px;
+        gap: 4px;
+      }
+      .pass {
+        color: var(--green);
+      }
+      .fail {
+        color: #9d541e;
+      }
+      .faq {
+        padding: 6px 26px;
+        margin: 18px 0 42px;
+      }
+      .faq details + details {
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        list-style: none;
+        padding: 19px 0;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: '+';
+        font: 22px Arial;
+        color: #666;
+      }
+      details[open] summary:after {
+        content: '−';
+      }
+      .faq p {
+        color: #545863;
+        line-height: 1.8;
+        padding-bottom: 20px;
+        font-size: 15px;
+      }
+      footer {
+        text-align: center;
+        padding: 0 15px 30px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      dialog {
+        border: 0;
+        border-radius: 22px;
+        width: min(510px, 94%);
+        max-height: 90dvh;
+        padding: 0;
+        box-shadow: 0 20px 80px #271b2440;
+        color: inherit;
+        overscroll-behavior: contain;
+      }
+      dialog[open] {
+        animation: enter 0.25s ease-out;
+      }
+      dialog::backdrop {
+        background: #1e17265c;
+        backdrop-filter: blur(4px);
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .dialogHead {
+        padding: 23px 26px 15px;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 2;
+      }
+      .dialogHead h2 {
+        font-size: 22px;
+      }
+      .close {
+        border-radius: 50%;
+        padding: 6px;
+        background: #f3f4f6;
+      }
+      .dialogBody {
+        padding: 4px 26px 26px;
+        line-height: 1.7;
+        font-size: 15px;
+      }
+      .dialogBody p {
+        margin-bottom: 14px;
+      }
+      .dialogBody .btn {
+        width: 100%;
+        margin-top: 18px;
+      }
+      .box {
+        padding: 15px 16px;
+        border-radius: 12px;
+        background: #f5f6f9;
+        margin: 12px 0;
+      }
+      .box.rose {
+        background: #fff2f2;
+      }
+      .kv {
+        padding: 11px 0;
+        gap: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .kv b {
+        text-align: right;
+      }
+      .full {
+        width: 100%;
+      }
+      .option {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 10px 0;
+        padding: 12px;
+        text-align: left;
+      }
+      .option:hover {
+        border-color: var(--red);
+        background: var(--rose);
+      }
+      .option small {
+        display: block;
+      }
+      .barTrack {
+        flex: 1;
+        border-radius: 6px;
+        background: #edeef2;
+        height: 10px;
+      }
+      .barTrack div {
+        background: #fe5963;
+        height: 100%;
+        border-radius: inherit;
+      }
+      .history {
+        margin: 16px 0;
+      }
+      .history b {
+        min-width: 68px;
+        text-align: right;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        border-radius: 12px;
+        padding: 12px;
+        font: inherit;
+        border: 1px solid var(--line);
+        background: #fafafa;
+      }
+      .dialogBody .link {
+        margin: 15px auto 0;
+      }
+      .danger {
+        color: #bb1524;
+        font-size: 13px;
+      }
+      .switchFields {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 12px;
+        margin: 10px 0;
+      }
+      .switchFields .field {
+        margin-top: 4px;
+        padding: 0 9px;
+        gap: 4px;
+        height: 40px;
+      }
+      .switchFields label {
+        font-size: 14px;
+      }
+      .switchFields span {
+        font-size: 13px;
+      }
+      .switchFields input {
+        font-size: 16px;
+      }
+      .switchFields input::placeholder {
+        font-size: 13px;
+      }
+      .timing {
+        margin-top: 10px;
+        padding: 12px;
+        background: #fff;
+        border-radius: 10px;
+        color: #545561;
+      }
+      .timing b {
+        display: block;
+        color: #23242b;
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+      .timing small {
+        display: block;
+        font-size: 13px;
+        margin-top: 5px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+      }
+      :root {
+        --violet: #6541b8;
+        --lavender: #f6f4ff;
+        --red: #df1022;
+      }
+      .wrap,
+      .bar {
+        width: min(1140px, 91%);
+      }
+      .bar {
+        height: 72px;
+        gap: 4vw;
+      }
+      .logo img {
+        width: 104px;
+      }
+      nav {
+        gap: clamp(16px, 2.1vw, 34px);
+      }
+      .tools {
+        gap: 18px;
+      }
+      .tools .login {
+        padding: 7px 17px;
+      }
+      .sub {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .sub .row {
+        gap: 32px;
+        overflow: auto;
+        scrollbar-width: none;
+      }
+      .sub a,
+      .sub button {
+        font-size: 15px;
+        padding: 13px 0 11px;
+        white-space: nowrap;
+        border-bottom: 3px solid transparent;
+        color: #505361;
+      }
+      .sub .on,
+      .sub a:hover {
+        color: var(--red);
+        border-color: currentColor;
+        font-weight: 650;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: linear-gradient(105deg, #fff7f4 8%, #ffeceb 55%, #ffd5da 100%);
+      }
+      .banner {
+        min-height: 210px;
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+      .hero .sim {
+        width: 268px;
+        position: absolute;
+        right: 11%;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .hero h1 {
+        font-size: clamp(34px, 3.3vw, 49px);
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+        margin: 15px 0 8px;
+      }
+      .hero p {
+        font-size: 18px;
+        color: #554849;
+      }
+      .hero p b {
+        color: var(--red);
+      }
+      .crumb {
+        font-size: 13px;
+        gap: 6px;
+        color: #755e62;
+      }
+      .crumb .icon {
+        width: 12px;
+      }
+      .swoosh {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      .hero a:hover {
+        text-decoration: underline;
+      }
+      .hero .heroArt {
+        position: absolute;
+        width: 50%;
+        right: 0;
+        top: 0;
+        height: 100%;
+      }
+      .listHeading {
+        margin: 30px 0 18px;
+        gap: 10px;
+      }
+      .listHeading h2,
+      .section > h2 {
+        font-size: 26px;
+      }
+      .listHeading small {
+        font-size: 14px;
+        font-weight: 400;
+        margin-left: 8px;
+      }
+      .compareToggle {
+        font-size: 15px;
+        font-weight: 600;
+        color: #404451;
+        gap: 7px;
+      }
+      .compareToggle:hover {
+        color: var(--red);
+      }
+      .panel,
+      .plan {
+        background: white;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      .assistant {
+        border-radius: 16px;
+        background: linear-gradient(108deg, #f1efff, #faf8ff 50%, #f3f1ff);
+        border: 1px solid #dfd9fa;
+        margin-bottom: 22px;
+      }
+      .assistBar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 19px;
+      }
+      .bot {
+        width: 61px;
+        margin: -4px 0;
+      }
+      .assistTitle {
+        font-size: 18px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .assistTitle b,
+      .violet {
+        color: var(--violet);
+      }
+      .assistTitle small {
+        font-size: 14px;
+        display: block;
+        font-weight: 400;
+        margin-top: 1px;
+        color: #65617c;
+      }
+      .pills {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pill,
+      .purple {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 15px;
+        min-height: 41px;
+        line-height: 1.4;
+        font-size: 14px;
+        white-space: nowrap;
+        font-weight: 600;
+        background: #fff;
+        border: 1px solid #dad4ed;
+        color: #564280;
+        border-radius: 30px;
+      }
+      .pill:hover,
+      .pill[aria-expanded='true'] {
+        background: #eee9ff;
+        border-color: #a68af5;
+      }
+      .purple {
+        background: var(--violet);
+        border-color: transparent;
+        color: white;
+      }
+      .purple:hover {
+        background: #51329e;
+      }
+      .assistant .close {
+        margin-left: auto;
+        background: white;
+      }
+      .assistBody {
+        padding: 0 22px 19px;
+      }
+      .assistBody > .inner {
+        border-top: 1px solid #e1ddf3;
+        padding-top: 16px;
+      }
+      .assistBody p {
+        line-height: 1.7;
+        margin: 6px 0 10px;
+      }
+      .assistBody h3 {
+        font-size: 18px;
+      }
+      .assistBody .violet,
+      .nudge {
+        font-weight: 600;
+      }
+      .assistBody small {
+        font-size: 13px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr 0.85fr 0.85fr auto;
+        gap: 14px;
+        align-items: end;
+      }
+      .fields label,
+      .fieldLabel {
+        font-size: 14px;
+        font-weight: 600;
+        display: block;
+      }
+      .field {
+        margin-top: 5px;
+        padding: 0 12px;
+        height: 43px;
+        border: 1px solid #d8d7df;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        background: white;
+        gap: 6px;
+        font-weight: 500;
+      }
+      .field input,
+      .field select,
+      .question input {
+        font-size: 16px;
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        border: 0;
+        background: transparent;
+        outline: none;
+        color: #252436;
+      }
+      .field:focus-within,
+      .question:focus-within {
+        border-color: #8662de;
+        box-shadow: 0 0 0 3px #7d43ed11;
+      }
+      .field span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      input[type='number'] {
+        appearance: textfield;
+        -moz-appearance: textfield;
+      }
+      input::-webkit-inner-spin-button,
+      input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      .fields .purple {
+        border-radius: 10px;
+        min-height: 43px;
+      }
+      .inlineTools {
+        display: flex;
+        gap: 10px 20px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .inlineTools button:hover,
+      .nudge:hover,
+      .link:hover {
+        text-decoration: underline;
+      }
+      .inlineTools .violet:last-child {
+        margin-left: auto;
+      }
+      .question {
+        background: white;
+        border: 1px solid #ded9ee;
+        border-radius: 28px;
+        padding: 6px 7px 6px 17px;
+        margin-top: 16px;
+      }
+      .question .purple {
+        padding: 7px;
+        min-height: 34px;
+        width: 34px;
+        font-size: 16px;
+      }
+      .assistBody .under {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--violet);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .assistBody .pill {
+        min-height: 36px;
+        padding: 7px 13px;
+      }
+      .assistBody .inlineTools button {
+        white-space: nowrap;
+      }
+      .saved {
+        margin: 0 0 16px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .saved button {
+        color: var(--violet);
+        font-weight: 600;
+      }
+      .assistBar.open .assistTitle {
+        white-space: normal;
+      }
+      .response {
+        background: white;
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-top: 12px;
+        line-height: 1.7;
+      }
+      .response:empty {
+        display: none;
+      }
+      .response button {
+        margin-top: 10px;
+      }
+      .response p {
+        margin: 0;
+      }
+      .response b {
+        color: var(--violet);
+      }
+      .assistBody .danger {
+        font-size: 14px;
+        color: #bc1423;
+        margin: 6px 0 0;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .plan {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        min-width: 0;
+        padding: 24px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .plan::before {
+        content: '';
+        height: 128px;
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 auto;
+        background: radial-gradient(ellipse 75% 110% at 89% 0%, var(--glow), transparent);
+      }
+      .plan.featured {
+        border: 1px solid #ff6973;
+        box-shadow:
+          0 0 0 0.5px #ff6973,
+          0 6px 16px #f4011810;
+      }
+      .plan.chosen {
+        border-color: #8d6cde;
+        box-shadow: 0 0 0 1px #9977e8;
+      }
+      .planArt {
+        width: 103px;
+        position: absolute;
+        right: 19px;
+        top: 18px;
+        z-index: -1;
+      }
+      .plan h3 {
+        display: flex;
+        align-items: center;
+        font-size: 20px;
+        gap: 9px;
+        line-height: 1.5;
+      }
+      .tagSmall {
+        font-size: 12px;
+        line-height: 1.5;
+        border-radius: 7px;
+        padding: 3px 8px;
+        background: #e71027;
+        color: #fff;
+        letter-spacing: 0.02em;
+      }
+      .chosen .tagSmall {
+        background: var(--violet);
+      }
+      .price {
+        font-size: 15px;
+        color: #5b5c65;
+        margin: 5px 0 15px;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .price strong {
+        font: bold 45px/1.2 Arial;
+        color: var(--red);
+        letter-spacing: -0.035em;
+      }
+      .price strong span {
+        font-size: 24px;
+        margin-right: 2px;
+      }
+      .benefits {
+        border-top: 1px solid var(--line);
+        padding: 15px 0 13px;
+        display: grid;
+        gap: 11px;
+        list-style: none;
+        margin: 0 0 auto;
+      }
+      .benefits li {
+        display: flex;
+        gap: 11px;
+        color: #40434d;
+        font-size: 15px;
+        align-items: center;
+        line-height: 1.55;
+      }
+      .benefits .icon {
+        color: #6d717d;
+        width: 19px;
+      }
+      .benefits strong {
+        font-weight: 650;
+        color: #22232c;
+      }
+      .benefits small {
+        font-size: 13px;
+      }
+      .whyCard {
+        border-radius: 10px;
+        background: var(--lavender);
+        margin: 3px 0 13px;
+        color: #574583;
+        padding: 10px 12px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .whyCard.low {
+        color: #81471e;
+        background: #fff7ed;
+      }
+      .nudge {
+        color: var(--violet);
+        justify-content: center;
+        font-size: 14px;
+        margin: 3px 0 17px;
+        padding: 6px 0;
+        gap: 5px;
+        background: #f8f7fc;
+        border-radius: 9px;
+      }
+      .nudge .icon:last-child {
+        width: 14px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--red);
+        color: #fff;
+        border-radius: 10px;
+        min-height: 45px;
+        font-size: 16px;
+        font-weight: 650;
+        flex: 1;
+        padding: 9px 10px;
+      }
+      .btn:hover {
+        background: #c30b1e;
+      }
+      .btn.outline {
+        background: white;
+        border: 1px solid #d7d9de;
+        color: #353640;
+      }
+      .btn.outline:hover {
+        color: var(--red);
+        border-color: var(--red);
+      }
+      .btn:disabled {
+        background: #aaaab3;
+      }
+      .caption {
+        font-size: 13px;
+        color: #6d707c;
+        line-height: 1.8;
+        margin: 17px 0 32px;
+      }
+      .caption button {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .emma {
+        position: fixed;
+        right: 17px;
+        bottom: 18px;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-direction: column;
+        background: white;
+        box-shadow: 0 3px 16px #2d172721;
+        border: 1px solid #e8e6eb;
+        font-size: 12px;
+        font-weight: 650;
+        padding: 10px;
+        border-radius: 17px;
+      }
+      .emma svg {
+        color: var(--red);
+        width: 23px;
+        height: 23px;
+      }
+      .emma:hover {
+        color: var(--red);
+      }
+      .compare {
+        overflow: hidden;
+      }
+      .compare .nudge {
+        margin: 0;
+      }
+      .compare .btn {
+        width: 100%;
+      }
+      .tableIntro {
+        background: #f6f3ff;
+        padding: 17px 22px;
+        font-size: 15px;
+      }
+      .tableIntro strong {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--violet);
+        margin-bottom: 5px;
+      }
+      .tableIntro p {
+        margin: 0;
+      }
+      .faq {
+        margin-top: 14px;
+      }
+      .section {
+        margin: 30px auto;
+      }
+      .aiInline {
+        padding: 14px 16px;
+        margin: 16px 0;
+        border-radius: 12px;
+        background: var(--lavender);
+        font-size: 15px;
+      }
+      .aiInline b {
+        color: var(--violet);
+        margin-bottom: 5px;
+      }
+      .aiInline .link {
+        color: var(--violet);
+        margin: 9px 0 0;
+        font-size: 14px;
+      }
+      .dialogBody .small {
+        font-size: 14px;
+      }
+      .dialogBody .link {
+        justify-content: center;
+      }
+      .dialogBody details {
+        margin: 14px 0;
+      }
+      .dialogBody summary {
+        padding: 6px 0;
+      }
+      .dialogBody .btn {
+        margin-top: 15px;
+      }
+      .dialogBody .check {
+        display: flex;
+        font-size: 14px;
+        gap: 8px;
+        align-items: center;
+      }
+      .check input {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--red);
+        flex: none;
+      }
+      .usageArea {
+        padding: 30px 0 4px;
+      }
+      .usageArea h1 {
+        font-size: 28px;
+      }
+      .usageArea .panel {
+        display: grid;
+        grid-template-columns: 1fr 0.96fr;
+        gap: 30px;
+        padding: 26px;
+        margin-top: 19px;
+      }
+      .usageArea .aiInline {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px;
+      }
+      .usageArea .aiInline h2 {
+        font-size: 23px;
+        margin: 4px 0;
+      }
+      .usageArea .aiInline p {
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .usageArea .purple {
+        align-self: start;
+      }
+      .usageArea .history {
+        margin: 11px 0;
+      }
+      .usageArea .history:last-child {
+        margin-bottom: 0;
+      }
+      .usageArea .barTrack {
+        height: 9px;
+      }
+      .usageArea .history b {
+        font-size: 14px;
+      }
+      .usageArea .between h2 {
+        font-size: 19px;
+      }
+      .usageArea .history span {
+        font-size: 14px;
+      }
+      .usageArea .between button {
+        color: #616273;
+        font-size: 14px;
+      }
+      .barTrack div {
+        height: 100%;
+        background: #ff9a97;
+      }
+      .barTrack .peak {
+        background: var(--red);
+      }
+      .summaryCost {
+        font-size: 18px;
+      }
+      .logout {
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .close svg {
+        width: 19px;
+        height: 19px;
+      }
+      .dialogBody textarea {
+        margin-bottom: 0;
+      }
+      .point {
+        width: 8px;
+        height: 8px;
+        background: var(--red);
+        border-radius: 50%;
+      }
+      .focusTip {
+        font-size: 14px;
+        color: #666273;
+      }
+      .success {
+        color: #146c4e;
+      }
+      @media (max-width: 1160px) {
+        .wrap,
+        .bar {
+          width: 92%;
+        }
+        .plan {
+          padding: 20px;
+        }
+        .planArt {
+          width: 84px;
+          right: 14px;
+        }
+        .plans {
+          gap: 14px;
+        }
+        .bar {
+          gap: 30px;
+        }
+        nav {
+          gap: 18px;
+        }
+        nav a {
+          font-size: 15px;
+        }
+        .tools {
+          gap: 12px;
+        }
+        .pill,
+        .purple {
+          padding: 9px 12px;
+        }
+        .pills {
+          gap: 7px;
+        }
+        .assistTitle {
+          font-size: 17px;
+        }
+        .assistBar {
+          padding: 11px 15px;
+          gap: 9px;
+        }
+        .fields {
+          gap: 9px;
+        }
+        .emma {
+          right: 8px;
+          bottom: 10px;
+          font-size: 11px;
+          gap: 3px;
+          padding: 8px;
+        }
+        .hero .sim {
+          right: 9%;
+        }
+      }
+      @media (max-width: 1000px) {
+        .wrap,
+        .bar {
+          width: 94%;
+        }
+        .bar {
+          gap: 22px;
+        }
+        .logo img {
+          width: 92px;
+        }
+        nav {
+          gap: 15px;
+        }
+        nav a {
+          font-size: 14px;
+        }
+        .tools .help span {
+          display: none;
+        }
+        .tools .login {
+          padding: 6px 12px;
+        }
+        .banner {
+          min-height: 188px;
+        }
+        .hero .sim {
+          width: 225px;
+        }
+        .plan {
+          padding: 17px;
+        }
+        .plan h3 {
+          font-size: 18px;
+          gap: 5px;
+        }
+        .planArt {
+          width: 73px;
+          right: 11px;
+        }
+        .price strong {
+          font-size: 39px;
+        }
+        .benefits li {
+          font-size: 14px;
+          gap: 7px;
+        }
+        .benefits small {
+          font-size: 12px;
+        }
+        .nudge {
+          font-size: 13px;
+        }
+        .btn {
+          font-size: 15px;
+        }
+        .assistBar {
+          padding: 10px 12px;
+        }
+        .assistTitle small {
+          display: none;
+        }
+        .listHeading {
+          margin: 24px 0 16px;
+        }
+        .pill,
+        .purple {
+          font-size: 13px;
+          padding: 8px 11px;
+        }
+        .bot {
+          width: 49px;
+        }
+        .field {
+          padding: 0 8px;
+        }
+        .assistBody {
+          padding: 0 16px 16px;
+        }
+        .plans {
+          gap: 11px;
+        }
+        th,
+        td {
+          padding: 13px 14px;
+        }
+        .emma {
+          border-radius: 50%;
+          width: 42px;
+          height: 42px;
+          bottom: 10px;
+          right: 10px;
+        }
+        .emma span {
+          display: none;
+        }
+        .hero p {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 860px) {
+        .bar {
+          height: 61px;
+        }
+        .bar nav {
+          display: none;
+        }
+        #menuToggle {
+          display: block;
+        }
+        #mobileNav.open {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+          padding: 10px 5% 18px;
+          font-size: 15px;
+        }
+        .assistBar {
+          flex-wrap: wrap;
+          gap: 7px;
+        }
+        .assistTitle {
+          font-size: 16px;
+        }
+        .pills {
+          gap: 6px;
+        }
+        .pills .pill {
+          font-size: 13px;
+          padding: 7px 10px;
+        }
+        .bot {
+          width: 43px;
+        }
+        .planArt {
+          width: 62px;
+          right: 6px;
+          top: 29px;
+        }
+        .plan {
+          padding: 15px;
+        }
+        .plan h3 {
+          font-size: 16px;
+        }
+        .plan h3 .tagSmall {
+          font-size: 11px;
+          padding: 2px 5px;
+        }
+        .price strong {
+          font-size: 36px;
+        }
+        .benefits li {
+          font-size: 13px;
+          gap: 6px;
+        }
+        .benefits .icon {
+          width: 16px;
+        }
+        .usageArea .panel {
+          padding: 18px;
+          gap: 16px;
+        }
+        .usageArea .aiInline h2 {
+          font-size: 20px;
+        }
+        .btn {
+          font-size: 14px;
+          padding: 8px;
+        }
+        .nudge {
+          font-size: 12px;
+        }
+        .hero .sim {
+          right: 4%;
+        }
+        .fields {
+          grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+        .fields .purple {
+          grid-column: 1/-1;
+          min-height: 38px;
+        }
+        .sub .row {
+          gap: 24px;
+        }
+        .sub a,
+        .sub button {
+          font-size: 14px;
+        }
+        .listHeading h2,
+        .section > h2 {
+          font-size: 23px;
+        }
+        .hero .banner {
+          min-height: 172px;
+        }
+      }
+      @media (max-width: 735px) {
+        html {
+          scroll-padding-top: 72px;
+        }
+        .wrap,
+        .bar {
+          width: 92%;
+        }
+        .plans {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .logo img {
+          width: 86px;
+        }
+        .bar {
+          height: 58px;
+        }
+        .sub .row {
+          gap: 20px;
+        }
+        .sub a,
+        .sub button {
+          padding: 10px 0 8px;
+        }
+        .hero .banner {
+          min-height: 149px;
+        }
+        .hero .sim {
+          width: 181px;
+          right: 1%;
+        }
+        .hero h1 {
+          font-size: 30px;
+          margin: 7px 0 5px;
+        }
+        .crumb {
+          font-size: 11px;
+          gap: 3px;
+        }
+        .hero p {
+          font-size: 14px;
+        }
+        .listHeading {
+          margin: 20px 0 13px;
+        }
+        .listHeading h2,
+        .section > h2 {
+          font-size: 21px;
+        }
+        .compareToggle {
+          font-size: 14px;
+        }
+        .listHeading small {
+          font-size: 12px;
+          margin-left: 6px;
+        }
+        .assistant {
+          margin-bottom: 16px;
+        }
+        .assistBar {
+          padding: 11px 14px;
+          display: grid;
+          grid-template-columns: 42px 1fr auto;
+          gap: 8px;
+          align-items: center;
+        }
+        .assistTitle {
+          font-size: 16px;
+        }
+        .assistTitle small {
+          font-size: 12px;
+          display: block;
+        }
+        .pills {
+          display: contents;
+        }
+        .pills .pill {
+          grid-row: 2;
+        }
+        .pills .pill:first-child {
+          grid-column: 1/3;
+        }
+        .pills .pill:nth-child(2) {
+          grid-column: 3;
+        }
+        .pills .purple {
+          grid-area: 1/3;
+          min-height: 36px;
+        }
+        .pills .pill {
+          padding: 7px 10px;
+          min-height: 32px;
+          font-size: 13px;
+        }
+        .assistBody h3 {
+          font-size: 17px;
+        }
+        .assistBody {
+          font-size: 14px;
+          padding: 0 14px 14px;
+        }
+        .inlineTools {
+          gap: 10px;
+          font-size: 13px;
+        }
+        .inlineTools .violet:last-child {
+          margin-left: 0;
+        }
+        .fields {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .fields label,
+        .fieldLabel {
+          font-size: 13px;
+        }
+        .question {
+          padding-left: 12px;
+        }
+        .question input {
+          font-size: 14px;
+        }
+        .plan {
+          padding: 19px 22px;
+        }
+        .plan h3 {
+          font-size: 19px;
+          gap: 8px;
+        }
+        .planArt {
+          width: 100px;
+          right: 19px;
+          top: 12px;
+        }
+        .price {
+          margin: 3px 0 10px;
+        }
+        .price strong {
+          font-size: 39px;
+        }
+        .benefits {
+          padding: 13px 0;
+          gap: 8px;
+        }
+        .benefits li {
+          font-size: 15px;
+          gap: 8px;
+        }
+        .benefits .icon {
+          width: 18px;
+        }
+        .nudge {
+          font-size: 14px;
+          margin-bottom: 13px;
+        }
+        .btn {
+          font-size: 15px;
+          min-height: 42px;
+        }
+        .caption {
+          font-size: 12px;
+          margin-bottom: 20px;
+        }
+        .usageArea .panel {
+          grid-template-columns: 1fr;
+          padding: 16px;
+        }
+        .usageArea .aiInline {
+          padding: 14px;
+          font-size: 14px;
+        }
+        .usageArea h1 {
+          font-size: 23px;
+        }
+        .usageArea .between h2 {
+          font-size: 17px;
+        }
+        .usageArea {
+          padding: 21px 0 0;
+        }
+        .usageArea .aiInline h2 {
+          font-size: 18px;
+        }
+        .usageArea .aiInline p {
+          margin-bottom: 10px;
+        }
+        .tools {
+          gap: 15px;
+        }
+        .login {
+          font-size: 14px;
+          gap: 6px;
+        }
+        .tools .icon {
+          width: 19px;
+          height: 19px;
+        }
+        .emma {
+          width: 40px;
+          height: 40px;
+        }
+        .emma .icon {
+          width: 21px;
+        }
+        .section {
+          margin: 25px auto;
+        }
+        .compare h3 {
+          font-size: 16px;
+        }
+        .compare table {
+          line-height: 1.5;
+        }
+        th,
+        td {
+          font-size: 13px;
+          padding: 12px 6px;
+          overflow-wrap: anywhere;
+        }
+        th {
+          padding-left: 9px;
+          width: 21%;
+        }
+        .compare .btn {
+          padding: 7px 1px;
+          font-size: 12px;
+          min-height: 35px;
+        }
+        .tableIntro {
+          padding: 14px;
+          font-size: 14px;
+        }
+        .faq {
+          padding: 2px 16px;
+        }
+        summary {
+          font-size: 15px;
+        }
+        .dialogHead {
+          padding: 20px 18px 12px;
+        }
+        .dialogBody {
+          padding: 3px 18px 22px;
+        }
+        .dialogHead h2 {
+          font-size: 20px;
+        }
+        .dialogBody .kv {
+          font-size: 14px;
+        }
+        .dialogBody .kv span {
+          flex: none;
+        }
+        .saved {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 540px) {
+        .hero .sim {
+          width: 147px;
+          right: -3%;
+        }
+        .hero .banner {
+          min-height: 137px;
+        }
+        .hero h1 {
+          font-size: 26px;
+        }
+        .hero p {
+          font-size: 13px;
+        }
+        .hero p .optional {
+          display: none;
+        }
+        .sub .row {
+          gap: 18px;
+        }
+        .listHeading small {
+          display: none;
+        }
+        .pills .purple {
+          font-size: 13px;
+          gap: 4px;
+          padding: 7px 10px;
+        }
+        .assistTitle small {
+          display: none;
+        }
+        .assistBar {
+          padding: 11px 12px;
+          grid-template-columns: 40px 1fr auto;
+        }
+        .pills .pill {
+          font-size: 12px;
+          padding: 6px 8px;
+        }
+        .bot {
+          width: 41px;
+        }
+        .fields .field {
+          height: 40px;
+        }
+        .assistBody .pill {
+          font-size: 13px;
+          padding: 6px 10px;
+        }
+        .tools .help {
+          display: none;
+        }
+        .hero .crumb {
+          font-size: 11px;
+        }
+        .dialogBody .btn {
+          font-size: 15px;
+        }
+        .tools .login {
+          padding: 6px 11px;
+        }
+        .caption {
+          padding-right: 20px;
+        }
+      }
+      @media (max-width: 370px) {
+        .hero h1 {
+          font-size: 23px;
+        }
+        .hero .sim {
+          width: 126px;
+          right: -4%;
+        }
+        .hero p {
+          font-size: 12px;
+        }
+        .assistBar {
+          grid-template-columns: 32px 1fr auto;
+          gap: 6px;
+          padding: 10px;
+        }
+        .assistTitle {
+          font-size: 14px;
+        }
+        .bot {
+          width: 34px;
+        }
+        .pills .pill,
+        .pills .purple {
+          font-size: 12px;
+          padding: 6px 7px;
+        }
+        .plan {
+          padding: 17px;
+        }
+        .compare h3 {
+          font-size: 14px;
+        }
+        .login {
+          font-size: 13px;
+        }
+        .tools {
+          gap: 10px;
+        }
+        .dialogBody .kv {
+          font-size: 13px;
+        }
+        .compare td,
+        .compare th {
+          font-size: 12px;
+          padding: 10px 4px;
+        }
+      }
+      .inCard {
+        margin: 2px 0 14px;
+        border-radius: 12px;
+      }
+      .inCard .assistBar {
+        grid-template-columns: 30px 1fr auto;
+        padding: 10px 11px;
+      }
+      .inCard .bot {
+        width: 30px;
+      }
+      .inCard .assistTitle {
+        font-size: 15px;
+      }
+      .inCard .inlineTools {
+        gap: 10px 14px;
+      }
+      .inCard .assistBody {
+        padding: 0 12px 12px;
+      }
+      .inCard .inlineTools .violet {
+        font-size: 13px;
+      }
+      .inCard .field {
+        padding: 0 6px;
+        gap: 3px;
+      }
+      .inCard .field select {
+        font-size: 14px;
+      }
+      .inCard .field span {
+        font-size: 12px;
+      }
+      .inCard .question input {
+        font-size: 13px;
+      }
+      .plan:has(.inCard) > .whyCard,
+      .plan:has(.inCard) > .nudge {
+        display: none;
+      }
+      .saved .row {
+        gap: 14px;
+      }
+      .pointed {
+        color: #6541b8;
+        font-weight: 650;
+      }
+      .aiInline p:last-child {
+        margin-bottom: 0;
+      }
+      .fields .field input {
+        font-weight: 500;
+      }
+      .sub button.on {
+        color: var(--red);
+        border-color: currentColor;
+      }
+      .inlineTools .violet {
+        line-height: 1.8;
+      }
+      .resultCopy p {
+        margin: 8px 0;
+      }
+      .inCard .resultCopy p {
+        line-height: 1.65;
+      }
+      .inCard .resultCopy .answerFirst {
+        border-bottom: 1px solid #dfd9fa;
+        padding-bottom: 8px;
+      }
+      .inCard .resultCopy b {
+        color: #513496;
+      }
+      .inCard .resultCopy .answerFirst b {
+        font-size: 15px;
+      }
+      .inCard .question {
+        margin-top: 12px;
+      }
+      .inCard .assistBody .inlineTools {
+        margin-top: 6px;
+      }
+      .usageArea .aiInline b {
+        margin: 0;
+      }
+      .inCard .close {
+        padding: 4px;
+      }
+      .plan:has(.inCard) {
+        border-color: #af99eb;
+      }
+:root {
+  --violet: #6043c9;
+  --ink: #202034;
+  --muted: #68677a;
+  --line: #e6e5ee;
+}
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #f7f8fb;
+}
+body.B {
+  background: linear-gradient(#f2efff, #f7f8fc 930px);
+}
+header .bar {
+  gap: clamp(18px, 3vw, 48px);
+}
+nav {
+  gap: clamp(18px, 2vw, 32px);
+}
+nav button {
+  font-weight: 550;
+  font-size: 15px;
+}
+nav button:hover {
+  color: var(--red);
+}
+.B nav .active,
+.B nav button:hover {
+  color: var(--violet);
+}
+.B nav a.active:after {
+  background: var(--violet);
+}
+.userBtn {
+  font-size: 15px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.userBtn svg {
+  width: 21px;
+  height: 21px;
+}
+.switch {
+  margin-left: auto;
+  background: #f0f1f5;
+  border-radius: 12px;
+  padding: 4px;
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+.switch button {
+  font-size: 14px;
+  font-weight: 650;
+  padding: 6px 14px;
+  color: #717182;
+  border-radius: 9px;
+}
+.switch button[aria-pressed='true'] {
+  background: #fff;
+  color: #d91124;
+  box-shadow: 0 1px 5px #2527401c;
+}
+.B .switch button[aria-pressed='true'] {
+  color: var(--violet);
+}
+.textbtn {
+  font-size: 14px;
+  color: var(--violet);
+  font-weight: 600;
+}
+.textbtn:hover,
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+nav a:hover {
+  text-decoration: none;
+}
+.hero .sim {
+  right: 12%;
+}
+.floatBrand,
+.brandOrbit {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 57px;
+  aspect-ratio: 1;
+  border-radius: 29%;
+  background: linear-gradient(150deg, #fff, #fff9);
+  border: 1px solid white;
+  box-shadow:
+    0 9px 22px #ae37531c,
+    inset 0 -4px 7px #ffc7cb55;
+  transform: rotate(12deg);
+}
+.floatBrand .serviceLogo,
+.brandOrbit .serviceLogo {
+  width: 75%;
+  height: auto;
+}
+.fb1 {
+  right: 37%;
+  top: 18%;
+  transform: rotate(-14deg);
+  width: 64px;
+}
+.fb2 {
+  right: 5%;
+  top: 44%;
+}
+.fb3 {
+  right: 33%;
+  top: 65%;
+  width: 43px;
+}
+.fb3,
+.leftTwo {
+  background: #17161d;
+  border-color: #272535;
+  box-shadow:
+    inset 1px 2px 4px #fff4,
+    0 9px 20px #3726512b;
+}
+.serviceLogo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.letter {
+  background: #6754c7;
+  display: inline-grid;
+  border-radius: 9px;
+  color: white;
+  place-items: center;
+  font: bold 13px Arial;
+}
+.kk {
+  background: #00b9cd;
+}
+.brandPill {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border: 1px solid #e3dff5;
+  background: white;
+  border-radius: 35px;
+  padding: 8px 15px;
+  font-weight: 600;
+  color: #393451;
+  font-size: 14px;
+}
+.brandPill .serviceLogo {
+  width: 23px;
+  height: 23px;
+}
+.brandPill:hover,
+.brandPill.on {
+  background: #eee9ff;
+  border-color: #9879ed;
+}
+.quickPicks {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.assistBar {
+  display: flex;
+}
+.assistBar .purple,
+.actions .purple,
+.linebtn {
+  border-radius: 11px;
+  min-height: 43px;
+  gap: 8px;
+}
+.assistBar .purple {
+  border-radius: 32px;
+}
+.drawer,
+.advisorGrid {
+  display: grid;
+  grid-template-columns: 0.91fr 1.09fr;
+  gap: 22px;
+}
+.drawer {
+  align-items: stretch;
+  padding: 8px 17px 16px;
+  gap: 14px;
+}
+.drawer .panel {
+  box-shadow: none;
+}
+.A .askArea {
+  padding: 0 18px 15px;
+}
+.A .question {
+  margin: 0;
+}
+.A .plans.extra {
+  grid-template-columns: repeat(2, 1fr);
+}
+.caption.row {
+  justify-content: center;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: nowrap;
+  text-align: center;
+}
+.caption .icon {
+  align-self: center;
+}
+.caption .textbtn {
+  font-size: inherit;
+  color: inherit;
+}
+.A .caption {
+  margin: 18px 0;
+}
+.plan .price {
+  margin-bottom: 10px;
+}
+.plan .benefits {
+  gap: 9px;
+}
+.plan .nudge {
+  margin-bottom: 14px;
+}
+.A .plan {
+  padding: 21px;
+}
+.plan .actions {
+  flex-wrap: wrap;
+}
+.plan .actions button {
+  white-space: nowrap;
+}
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 740px;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 6% 26%, #ecdbff, transparent 42%),
+    radial-gradient(ellipse at 90% 17%, #dbeaff, transparent 48%), linear-gradient(#f9f7ff, #f2efff55, transparent);
+}
+.sky svg {
+  width: 100%;
+  height: 490px;
+  position: absolute;
+  top: 35px;
+}
+.welcome {
+  position: relative;
+  text-align: center;
+  padding: 29px 0 26px;
+}
+.greeting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 13px;
+  text-align: left;
+}
+.greeting .bot {
+  width: 110px;
+  filter: drop-shadow(0 9px 7px #5145b325);
+  animation: hoverBot 5s ease-in-out infinite;
+}
+.greeting h1 {
+  font-size: clamp(32px, 3.25vw, 46px);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: 0.015em;
+}
+.greeting h1 span {
+  background: linear-gradient(120deg, #9747fe, #4147d8);
+  background-clip: text;
+  color: transparent;
+  font-family: Arial, sans-serif;
+  letter-spacing: -0.05em;
+}
+.greeting p {
+  font-size: 17px;
+  color: #585774;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+@keyframes hoverBot {
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+.brandOrbit {
+  box-shadow:
+    0 13px 18px #5d47bf16,
+    inset 0 -4px 7px #d6cdff79;
+}
+.leftOne {
+  left: 10%;
+  top: 19%;
+  transform: rotate(-16deg);
+  width: 71px;
+}
+.leftTwo {
+  left: 19%;
+  top: 48%;
+  transform: rotate(13deg);
+  width: 48px;
+}
+.rightOne {
+  right: 10%;
+  top: 19%;
+  transform: rotate(13deg);
+  width: 76px;
+}
+.rightTwo {
+  right: 19%;
+  top: 47%;
+  transform: rotate(-11deg);
+  width: 52px;
+}
+.askArea {
+  position: relative;
+  margin: auto;
+  max-width: 770px;
+}
+.B .askArea {
+  max-width: min(750px, 72%);
+}
+.B .question {
+  margin: 0;
+  border-radius: 32px;
+  border-color: #c6b6fa;
+  box-shadow:
+    0 7px 26px #6141bf12,
+    0 0 0 5px #ffffff55;
+  padding: 7px 9px 7px 21px;
+}
+.question > .icon {
+  color: var(--violet);
+  width: 22px;
+  height: 22px;
+}
+.question .purple {
+  width: 39px;
+  min-height: 39px;
+}
+.question .purple .icon {
+  width: 21px;
+  height: 21px;
+  transform: rotate(-90deg);
+}
+.question input {
+  font-size: 15px;
+}
+.prompts {
+  margin: 13px auto 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.prompts .textbtn {
+  border: 1px solid #dcd9ef;
+  border-radius: 30px;
+  background: #ffffff9c;
+  font-size: 13px;
+  color: #5c547d;
+  padding: 5px 13px;
+  font-weight: 500;
+}
+.prompts .textbtn:hover {
+  background: white;
+  color: var(--violet);
+  text-decoration: none;
+  border-color: #a697d7;
+}
+.answerBox {
+  padding: 15px 20px;
+  background: white;
+  border: 1px solid #ded9f9;
+  border-radius: 18px;
+  text-align: left;
+  line-height: 1.7;
+  margin-top: 14px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.answerBox .close {
+  float: right;
+}
+.answerBox b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--violet);
+  margin: 0 0 3px;
+}
+.answerBox button {
+  color: var(--violet);
+}
+.B .wrap {
+  max-width: 1100px;
+}
+.picker,
+.recommend {
+  padding: 24px 27px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 21px;
+  box-shadow: 0 6px 26px #33257a09;
+}
+.picker h2,
+.allDeals h2 {
+  font-size: 21px;
+}
+.picker .soft {
+  font-size: 14px;
+  color: var(--muted);
+}
+.persona {
+  border-radius: 12px;
+  background: #f6f7fa;
+  padding: 12px 15px;
+  gap: 6px;
+  margin: 17px 0 18px;
+}
+.persona small,
+.serviceOpt small,
+.utility small,
+.offerRow small,
+.tableWrap small {
+  display: block;
+  font-size: 13px;
+  font-weight: 450;
+}
+.persona small {
+  margin-top: 3px;
+}
+.linebtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9d5e4;
+  background: white;
+  padding: 10px 15px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.persona .linebtn {
+  padding: 6px 10px;
+  min-height: 35px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.linebtn:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+.pickTitle {
+  margin-bottom: 11px;
+}
+.pickTitle h3 {
+  font-size: 16px;
+}
+.serviceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.serviceOpt {
+  border: 1px solid #e1e2e9;
+  border-radius: 13px;
+  background: white;
+  position: relative;
+}
+.serviceOpt.picked {
+  background: #f8f6ff;
+  border-color: #8968f1;
+  box-shadow: inset 0 0 0 0.4px #986fe9;
+}
+.serviceOpt:hover {
+  border-color: #b09bee;
+}
+.choose {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  text-align: left;
+  height: 100%;
+  font-weight: 600;
+  font-size: 15px;
+}
+.picked .choose {
+  padding-bottom: 26px;
+  padding-top: 10px;
+}
+.choose span {
+  line-height: 1.5;
+}
+.choose i {
+  font: 16px Arial;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #f0f1f5;
+  color: #737384;
+  margin-left: auto;
+  flex: none;
+}
+.picked i {
+  color: white;
+  background: var(--violet);
+  font-size: 13px;
+}
+.serviceOpt .serviceLogo {
+  width: 32px;
+  height: 32px;
+}
+.changeSub {
+  position: absolute;
+  left: 54px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: var(--violet);
+  gap: 1px;
+  font-weight: 600;
+}
+.changeSub svg {
+  width: 12px;
+}
+.smallHelp {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 11px 0 14px;
+}
+.walletLink {
+  border-top: 1px solid var(--line);
+  padding: 13px 0 0;
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 600;
+}
+.walletLink .serviceLogo {
+  width: 24px;
+  height: 24px;
+}
+.walletLink .icon {
+  margin-left: auto;
+  width: 16px;
+}
+.walletLink:hover {
+  color: var(--violet);
+}
+#result {
+  display: flex;
+  min-width: 0;
+}
+.recommend {
+  background:
+    radial-gradient(ellipse 60% 48% at 100% 0%, #e5dcff, transparent), linear-gradient(140deg, #f9f7ff, white 51%);
+  border-color: #baabf5;
+  flex: 1;
+  gap: 15px;
+  overflow: hidden;
+}
+.resultTop {
+  position: relative;
+  isolation: isolate;
+}
+.badgeAI {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 5px 11px;
+  background: #ece7ff;
+  border-radius: 32px;
+  color: #5f3bc5;
+}
+.resultTop small {
+  font-size: 13px;
+}
+.resultTop h2 {
+  font-size: 26px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin: 13px 0 3px;
+  max-width: 77%;
+}
+.resultTop p {
+  font-size: 14px;
+  color: #65607a;
+  max-width: 76%;
+  overflow-wrap: anywhere;
+}
+.artBrand {
+  position: absolute;
+  right: 1%;
+  top: 0;
+  width: 24%;
+  max-width: 125px;
+  height: 100%;
+  z-index: -1;
+}
+.disk {
+  position: absolute;
+  left: 4%;
+  bottom: 1%;
+  width: 100%;
+  height: 27%;
+  border-radius: 100%;
+  background: radial-gradient(ellipse, #8563f762, transparent 65%);
+  border: 1px solid #c1b1ff93;
+  box-shadow: 0 6px 0 #d4caff44;
+}
+.bigLogo {
+  position: absolute;
+  top: -2%;
+  left: 18%;
+  width: 69%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: rotate(13deg);
+  background: linear-gradient(145deg, #fff, #f7f1ff);
+  border-radius: 28%;
+  box-shadow:
+    4px 5px 0 #d7cbf6,
+    6px 12px 15px #6042b834,
+    inset 0 -2px 4px #dfdafb;
+  border: 1px solid white;
+}
+.bigLogo .serviceLogo {
+  width: 84%;
+  height: auto;
+}
+.artBrand i,
+.artBrand > b {
+  position: absolute;
+  font-style: normal;
+  color: #9371fa;
+  font-size: 23px;
+}
+.artBrand i {
+  left: -6%;
+  top: 26%;
+}
+.artBrand > b {
+  right: -5%;
+  top: 0;
+  font-size: 15px;
+}
+.costPair {
+  border-top: 1px solid var(--line);
+  padding: 17px 0 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 15px;
+}
+.costPair > div {
+  text-align: center;
+}
+.costPair > b {
+  font-size: 20px;
+}
+.costPair .icon {
+  color: #afa7c9;
+  font-size: 20px;
+}
+.costPair b {
+  display: block;
+  font: bold 32px/1.25 Arial;
+  margin-top: 4px;
+}
+.costPair em {
+  font: 500 13px system-ui;
+  color: #69667b;
+  margin-left: 4px;
+}
+.costPair div:last-child b {
+  color: var(--violet);
+}
+.saveLine {
+  padding: 8px 16px;
+  background: linear-gradient(115deg, #f1ebff, #eeefff);
+  border-radius: 12px;
+  color: #5635bf;
+}
+.saveLine strong {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.saveLine b {
+  font: bold 28px/1.3 Arial;
+  letter-spacing: -0.025em;
+}
+.saveLine span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.reason {
+  display: flex;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #504d64;
+  text-wrap: pretty;
+}
+.reason .icon {
+  margin-top: 3px;
+  color: var(--violet);
+}
+.recommend .actions {
+  margin-top: auto;
+}
+.actions .purple {
+  flex: 1;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+}
+.recommend .actions > * {
+  min-height: 46px;
+}
+.none h2 {
+  font-size: 23px;
+  margin: 22px 0 10px;
+}
+.none p {
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.utility {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 26px 0 36px;
+}
+.utility .panel {
+  text-align: left;
+  gap: 13px;
+  padding: 18px 20px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.utility .panel:hover {
+  border-color: var(--violet);
+}
+.utility small {
+  margin-top: 2px;
+}
+.utility .icon:first-child {
+  color: var(--violet);
+  width: 37px;
+  height: 37px;
+  background: #f1edff;
+  border-radius: 12px;
+  padding: 8px;
+}
+.utility .icon:last-child {
+  width: 16px;
+  margin-left: auto;
+}
+.B .caption {
+  margin: 18px auto;
+}
+.B .button,
+.B .btn,
+.B .purple {
+  background: linear-gradient(105deg, #7854df, #553bd4);
+}
+.B .link {
+  color: var(--violet);
+}
+.allDeals {
+  padding-bottom: 12px;
+}
+.compareCriteria {
+  font-size: 14px;
+  color: #606074;
+  line-height: 1.8;
+  margin-top: 7px;
+}
+.termTabs {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0;
+}
+.termTabs button {
+  border-radius: 28px;
+  padding: 6px 15px;
+  font-size: 14px;
+  border: 1px solid #dedde9;
+  background: white;
+}
+.termTabs button.on {
+  background: #29243b;
+  color: white;
+}
+.tableWrap {
+  overflow: hidden;
+}
+.tableWrap th {
+  font-size: 14px;
+  background: #f0eff6;
+  width: auto;
+}
+.tableWrap tr > * {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+.leader {
+  background: #f3f0ff;
+  color: var(--violet);
+}
+.blocked {
+  font-size: 14px;
+  color: #86603f;
+}
+.tableWrap td:nth-child(1) {
+  width: 32%;
+}
+.tableWrap tr:last-child > * {
+  padding-bottom: 15px;
+}
+.tableWrap small {
+  margin-top: 2px;
+}
+.libItem {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.libItem h3 {
+  font-size: 17px;
+}
+.libItem p {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #605d74;
+}
+.libItem > b {
+  font-size: 15px;
+  color: var(--violet);
+}
+.libraryFilter {
+  margin: 0 0 12px;
+  position: sticky;
+  top: 68px;
+  background: white;
+  padding: 8px 0;
+}
+.libraryFilter .field {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+.libraryFilter select {
+  font-size: 14px;
+  height: 43px;
+  border-radius: 9px;
+  background: white;
+  border: 1px solid #dcdce4;
+  padding: 0 8px;
+}
+.dialogHead h2 {
+  margin-right: auto;
+}
+.dialogHead {
+  gap: 10px;
+  z-index: 3;
+}
+.dialogBody .textbtn {
+  width: auto;
+}
+.dialogBody .close {
+  flex: none;
+}
+.dialogBody .kv {
+  gap: 12px;
+}
+.dialogBody form label {
+  font-size: 14px;
+  display: block;
+  min-width: 0;
+  font-weight: 600;
+  margin-bottom: 13px;
+}
+.dialogBody form .check {
+  display: flex;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.dialogBody .field select {
+  font-size: 15px;
+}
+.dialogBody .small {
+  color: #575669;
+}
+.dialogBody .offerRow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+}
+.offerRow span {
+  flex: 1;
+}
+.offerRow em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--violet);
+}
+.offerRow:hover {
+  color: var(--violet);
+}
+.refs {
+  display: flex;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.refs a {
+  font-size: 13px;
+  color: #50438f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.refs a:hover {
+  color: #36218b;
+}
+#back {
+  width: 32px;
+  flex: none;
+  height: 32px;
+  font: 24px/16px Arial;
+}
+#pop.wide {
+  width: min(650px, 94vw);
+}
+.compareNumbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #f5f3ff;
+  padding: 14px 6px;
+  border-radius: 14px;
+  color: #585670;
+  font-size: 13px;
+  text-align: center;
+}
+.compareNumbers b {
+  display: block;
+  color: #252037;
+  font-size: 20px;
+}
+.compareNumbers div:last-child b {
+  color: var(--violet);
+}
+.ledger div {
+  overflow: auto;
+}
+.ledger tr > * {
+  padding: 8px 4px;
+  font-size: 13px;
+  white-space: nowrap;
+  width: auto;
+}
+.ledger table {
+  table-layout: auto;
+}
+.migration {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.migration summary {
+  justify-content: start;
+  align-items: center;
+}
+.migration summary:after {
+  margin-left: auto;
+}
+.dialogBody .btn,
+.dialogBody .link {
+  justify-content: center;
+}
+.dialogBody .aiInline > .icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  color: var(--violet);
+}
+.dialogBody .danger {
+  color: #bd152d;
+}
+.dialogBody .aiInline p {
+  margin-bottom: 8px;
+}
+.dialogBody .field input {
+  width: 70px;
+}
+#trial,
+#toast {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #dfdaef;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 4px 26px #28155522;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 16px;
+  font-size: 14px;
+  z-index: 10;
+  white-space: nowrap;
+}
+#toast {
+  background: #282239;
+  color: white;
+  white-space: normal;
+  width: max-content;
+  max-width: 94%;
+  text-align: center;
+}
+.dialogBody .formGrid .field {
+  padding: 0 8px;
+}
+.dialogBody .check input {
+  accent-color: var(--violet);
+}
+footer button {
+  color: #59448b;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+@media (max-width: 1080px) {
+  nav {
+    gap: 18px;
+  }
+  .wrap,
+  .bar {
+    width: 93%;
+  }
+  .B .askArea {
+    max-width: 65%;
+  }
+  .picker,
+  .recommend {
+    padding: 20px;
+  }
+  .leftTwo {
+    left: 9%;
+    top: 55%;
+  }
+  .rightTwo {
+    right: 9%;
+    top: 54%;
+  }
+  .leftOne {
+    left: 4%;
+  }
+  .rightOne {
+    right: 4%;
+  }
+  .serviceOpt .serviceLogo {
+    width: 26px;
+    height: 26px;
+  }
+  .choose {
+    gap: 6px;
+    padding-left: 9px;
+    font-size: 14px;
+  }
+  .changeSub {
+    left: 41px;
+  }
+  .resultTop h2 {
+    font-size: 23px;
+  }
+  .quickPicks {
+    gap: 6px;
+  }
+  .brandPill {
+    padding: 8px 11px;
+  }
+  .utility .panel {
+    padding: 14px;
+  }
+  .A .plan {
+    padding: 16px;
+  }
+  .saveLine {
+    padding: 8px 12px;
+  }
+  .floatBrand.fb1 {
+    right: 36%;
+  }
+  .fb2 {
+    right: 2%;
+  }
+  .fb3 {
+    right: 35%;
+  }
+}
+@media (max-width: 945px) {
+  header .bar {
+    gap: 20px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  .switch button {
+    padding: 5px 10px;
+  }
+  .picker,
+  .recommend {
+    padding: 17px;
+  }
+  .brandPill {
+    font-size: 13px;
+  }
+  .quickPicks .purple {
+    font-size: 13px;
+  }
+  .saveLine b {
+    font-size: 24px;
+  }
+  .saveLine span {
+    font-size: 13px;
+  }
+  .quickPicks .serviceLogo {
+    width: 20px;
+  }
+  .utility .panel {
+    gap: 8px;
+  }
+  .utility .panel small {
+    font-size: 12px;
+  }
+  .utility .panel {
+    font-size: 15px;
+  }
+  .persona {
+    padding: 11px;
+  }
+  .drawer,
+  .advisorGrid {
+    gap: 12px;
+    grid-template-columns: 0.94fr 1.06fr;
+  }
+  .drawer {
+    padding: 4px 10px 12px;
+  }
+  .artBrand {
+    max-width: 90px;
+  }
+  .costPair b {
+    font-size: 29px;
+  }
+  .actions .purple,
+  .actions .linebtn {
+    font-size: 14px;
+  }
+  .actions .linebtn {
+    padding: 8px 10px;
+  }
+  .serviceGrid {
+    gap: 7px;
+  }
+  .choose {
+    font-size: 13px;
+    gap: 5px;
+    padding: 12px 7px;
+  }
+  .changeSub {
+    left: 38px;
+  }
+  .choose i {
+    width: 16px;
+    height: 16px;
+    font-size: 12px;
+  }
+  .tableWrap tr > * {
+    font-size: 14px;
+    padding: 13px 10px;
+  }
+  .card .benefits li {
+    font-size: 13px;
+  }
+  .recommended {
+    gap: 10px;
+  }
+}
+@media (max-width: 860px) {
+  .bar nav {
+    display: flex;
+  }
+  .bar nav > *:nth-child(n + 3) {
+    display: none;
+  }
+  .fb1 {
+    width: 48px;
+  }
+  .fb2,
+  .fb3 {
+    width: 36px;
+  }
+  .quickPicks .brandPill {
+    padding: 7px 9px;
+  }
+  .assistBar .purple {
+    min-height: 36px;
+  }
+  .utility .icon:first-child {
+    width: 31px;
+    height: 31px;
+  }
+  .utility .icon:last-child {
+    display: none;
+  }
+  .B .askArea {
+    max-width: 78%;
+  }
+  .rightTwo {
+    right: 2%;
+  }
+  .leftTwo {
+    left: 2%;
+  }
+  .resultTop h2 {
+    font-size: 21px;
+  }
+  .saveLine strong {
+    font-size: 14px;
+  }
+  .resultTop p {
+    font-size: 13px;
+  }
+  .costPair small {
+    font-size: 13px;
+  }
+  .picker h2 {
+    font-size: 19px;
+  }
+  .picker .persona {
+    font-size: 14px;
+  }
+  .persona small {
+    font-size: 12px;
+  }
+  .pickTitle h3,
+  .walletLink {
+    font-size: 14px;
+  }
+  .A .plans .plan {
+    padding: 13px;
+  }
+  .A .planArt {
+    width: 51px;
+    top: 32px;
+  }
+  .A .plan h3 {
+    font-size: 17px;
+  }
+  .A .plan .benefits li {
+    font-size: 13px;
+  }
+  .A .plan .actions .btn {
+    font-size: 13px;
+  }
+  .greeting .bot {
+    width: 90px;
+  }
+}
+@media (max-width: 735px) {
+  .wrap,
+  .bar {
+    width: 92%;
+  }
+  .bar nav {
+    display: none;
+  }
+  .userBtn span {
+    display: none;
+  }
+  .switch button {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+  .switch {
+    padding: 3px;
+    border-radius: 10px;
+  }
+  .switch button[aria-pressed='true'] {
+    border-radius: 8px;
+  }
+  header .bar {
+    gap: 13px;
+  }
+  .fb1,
+  .fb3,
+  .fb2 {
+    display: none;
+  }
+  .hero .sim {
+    right: -2%;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 5.8vw, 31px);
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .sub button {
+    font-size: 13px;
+  }
+  .sub .row {
+    gap: 20px;
+  }
+  .assistBar {
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    padding: 12px;
+    gap: 9px;
+  }
+  .quickPicks {
+    display: contents;
+  }
+  .quickPicks .purple {
+    grid-area: 1/3;
+  }
+  .quickPicks .brandPill {
+    grid-row: 2;
+    justify-content: center;
+    font-size: 12px;
+    padding: 7px;
+    gap: 5px;
+  }
+  .quickPicks .brandPill:nth-child(1) {
+    grid-column: 1/3;
+    width: 51%;
+  }
+  .quickPicks .brandPill:nth-child(2) {
+    grid-column: 2/3;
+    justify-self: end;
+    width: 57%;
+  }
+  .quickPicks .brandPill:nth-child(3) {
+    grid-column: 3;
+  }
+  .assistBar .assistTitle {
+    font-size: 16px;
+  }
+  .assistBar .assistTitle small {
+    display: none;
+  }
+  .quickPicks .brandPill .serviceLogo {
+    width: 19px;
+    height: 19px;
+  }
+  .A .plans .plan {
+    padding: 19px 21px;
+  }
+  .A .planArt {
+    width: 92px;
+    top: 14px;
+    right: 15px;
+  }
+  .A .plan h3 {
+    font-size: 19px;
+  }
+  .A .plan .actions .btn {
+    font-size: 15px;
+  }
+  .A .plan .benefits li {
+    font-size: 15px;
+  }
+  .drawer,
+  .advisorGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .A .plans.extra {
+    grid-template-columns: 1fr;
+  }
+  .A .drawer .picker,
+  .A .drawer .recommend {
+    padding: 15px;
+  }
+  .drawer {
+    padding: 0 8px 10px;
+  }
+  .A .askArea {
+    padding: 0 10px 12px;
+  }
+  .A .prompts {
+    gap: 6px;
+  }
+  .welcome {
+    padding: 22px 0 18px;
+  }
+  .brandOrbit {
+    display: none;
+  }
+  .greeting {
+    gap: 7px;
+    margin-bottom: 17px;
+  }
+  .greeting h1 {
+    font-size: clamp(26px, 6.1vw, 34px);
+  }
+  .greeting p {
+    font-size: 14px;
+    margin: 3px 0;
+  }
+  .greeting .bot {
+    width: 78px;
+  }
+  .sky svg {
+    height: 260px;
+    top: 50px;
+  }
+  .B .askArea {
+    max-width: 100%;
+  }
+  .B .question {
+    padding: 5px 6px 5px 14px;
+    gap: 6px;
+  }
+  .question .purple {
+    min-height: 34px;
+    width: 34px;
+  }
+  .question input {
+    font-size: 14px;
+  }
+  .prompts {
+    gap: 7px;
+    flex-wrap: nowrap;
+    justify-content: start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 1px;
+  }
+  .prompts button {
+    flex: none;
+  }
+  .prompts .textbtn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .B #result {
+    grid-row: 1;
+  }
+  .picker,
+  .recommend {
+    padding: 20px;
+    gap: 12px;
+    border-radius: 17px;
+  }
+  .picker {
+    gap: 0;
+  }
+  .artBrand {
+    width: 26%;
+    max-width: 105px;
+  }
+  .resultTop h2 {
+    font-size: 22px;
+    margin-top: 11px;
+  }
+  .resultTop p {
+    font-size: 13px;
+  }
+  .costPair {
+    gap: 6px;
+    padding-top: 13px;
+  }
+  .costPair b {
+    font-size: 28px;
+  }
+  .reason {
+    font-size: 14px;
+  }
+  .actions .linebtn,
+  .actions .purple {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .actions .purple {
+    padding: 9px 11px;
+  }
+  .recommend .actions > * {
+    min-height: 43px;
+  }
+  .persona {
+    margin: 12px 0 15px;
+  }
+  .serviceGrid {
+    gap: 9px;
+  }
+  .choose {
+    font-size: 14px;
+    gap: 7px;
+    padding: 13px 9px;
+  }
+  .changeSub {
+    left: 42px;
+  }
+  .utility {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin: 20px 0;
+  }
+  .utility .panel {
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 14px;
+  }
+  .utility .icon:last-child {
+    display: block;
+  }
+  .utility .panel small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .tableWrap tr > * {
+    font-size: 12px;
+    padding: 12px 4px;
+    overflow-wrap: anywhere;
+  }
+  .tableWrap tr > *:first-child {
+    padding-left: 9px;
+  }
+  .tableWrap tr > *:last-child {
+    width: 13%;
+  }
+  .tableWrap .textbtn,
+  .tableWrap .blocked {
+    font-size: 12px;
+  }
+  .termTabs {
+    gap: 5px;
+  }
+  .termTabs button {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+  .caption.row {
+    font-size: 12px;
+  }
+  .caption.row .icon {
+    display: none;
+  }
+  .formGrid {
+    gap: 0 9px;
+  }
+  .dialogBody .field select {
+    font-size: 14px;
+  }
+  .libraryFilter {
+    top: 57px;
+  }
+  .dialogBody form label {
+    font-size: 13px;
+  }
+  .dialogBody .kv {
+    font-size: 14px;
+  }
+  .dialogBody .offerRow {
+    gap: 10px;
+  }
+  .compareNumbers b {
+    font-size: 17px;
+  }
+  .dialogBody .kv span {
+    flex: initial;
+  }
+  .dialogHead h2 {
+    font-size: 19px;
+  }
+  .dialogBody .check {
+    align-items: start;
+  }
+  .dialogBody .check input {
+    margin-top: 4px;
+  }
+  .A .drawer .actions > * {
+    font-size: 13px;
+  }
+  .B .recommend {
+    background:
+      radial-gradient(ellipse 55% 44% at 100% 0%, #dfd7ff, transparent),
+      linear-gradient(140deg, #faf8ff, white 45%);
+  }
+  .mobileEdit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 11px;
+    font-size: 13px;
+    color: #534d70;
+  }
+  .mobileEdit button {
+    font-size: 13px;
+  }
+}
+@media (min-width: 736px) {
+  .mobileEdit {
+    display: none;
+  }
+}
+@media (max-width: 405px) {
+  .floatBrand {
+    display: none;
+  }
+  .greeting h1 {
+    font-size: 25px;
+  }
+  .greeting .bot {
+    width: 68px;
+  }
+  .hero p {
+    font-size: 12px;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+  .hero .sim {
+    width: 131px;
+  }
+  .quickPicks .brandPill {
+    padding: 6px 3px;
+  }
+  .assistBar {
+    padding: 10px;
+    gap: 6px;
+    grid-template-columns: 35px 1fr auto;
+  }
+  .assistBar .assistTitle {
+    font-size: 14px;
+  }
+  .assistBar .bot {
+    width: 35px;
+  }
+  .assistBar .purple {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .recommend,
+  .picker {
+    padding: 16px;
+  }
+  .saveLine {
+    padding: 8px 10px;
+  }
+  .saveLine b {
+    font-size: 22px;
+  }
+  .recommend .actions {
+    gap: 7px;
+  }
+  .recommend .actions > * {
+    padding: 9px 7px;
+    font-size: 13px;
+  }
+  .serviceGrid {
+    gap: 7px;
+  }
+  .choose {
+    padding: 11px 6px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .changeSub {
+    left: 37px;
+  }
+  .dialogBody .field {
+    padding: 0 8px;
+  }
+  .greeting p {
+    font-size: 13px;
+  }
+  .costPair b {
+    font-size: 25px;
+  }
+  .costPair small {
+    font-size: 12px;
+  }
+  .A .question input {
+    font-size: 13px;
+  }
+  .A .saveLine span {
+    font-size: 12px;
+  }
+  .A .saveLine strong {
+    font-size: 13px;
+  }
+  .A .costPair em {
+    display: none;
+  }
+  .serviceOpt small {
+    font-size: 12px;
+  }
+  .pickTitle .textbtn {
+    font-size: 13px;
+  }
+  .bar .logo img {
+    width: 76px;
+  }
+  .actions .linebtn .icon {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .switch button span {
+    display: none;
+  }
+  .switch button {
+    padding: 4px 13px;
+  }
+  .hero .sim {
+    width: 102px;
+    right: -3%;
+  }
+  .hero h1 {
+    font-size: 22px;
+  }
+  .A .planArt {
+    width: 78px;
+  }
+  .greeting .bot {
+    width: 56px;
+  }
+  .greeting h1 {
+    font-size: 23px;
+  }
+  .artBrand {
+    width: 22%;
+  }
+  .resultTop h2 {
+    font-size: 19px;
+  }
+  .serviceOpt .serviceLogo {
+    width: 21px;
+  }
+  .changeSub {
+    left: 32px;
+  }
+  .select,
+  .choose {
+    font-size: 12px;
+  }
+  .quickPicks .brandPill {
+    font-size: 11px;
+  }
+  .utility .panel small {
+    display: block;
+    margin: 0;
+  }
+  .termTabs button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .dialogBody {
+    padding: 5px 13px 16px;
+  }
+  .A .drawer .recommend,
+  .A .drawer .picker {
+    padding: 11px;
+  }
+  .linebtn {
+    padding: 7px;
+  }
+  .recommend .actions .icon {
+    display: none;
+  }
+  .saveLine span {
+    font-size: 12px;
+  }
+}
+nav .textbtn {
+  color: var(--ink);
+  font-size: 15px;
+}
+.welcome .brandOrbit {
+  top: 50px;
+}
+.welcome .leftTwo,
+.welcome .rightTwo {
+  top: 143px;
+}
+.welcome .leftTwo {
+  left: 7%;
+}
+.welcome .rightTwo {
+  right: 7%;
+}
+.inlineFrame {
+  background: white;
+  border: 1px solid #e5dffb;
+  border-radius: 14px;
+  padding: 15px 20px;
+  margin: 0 15px 13px;
+}
+.inlineAmount {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 10px 0;
+}
+.inlineAmount h3 {
+  font-size: 21px;
+}
+.inlineAmount p {
+  font-size: 15px;
+  color: #504d60;
+}
+.inlineAmount .icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+.inlineAmount p b,
+.dealSave {
+  color: var(--violet);
+}
+.dealSave {
+  font-weight: 600;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.dealSave b {
+  font-size: 27px;
+}
+.inlineRec .inlineTools button {
+  font-size: 13px;
+}
+.inlineRec .inlineTools {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  gap: 10px 20px;
+}
+.inlineFrame .between button {
+  flex: none;
+}
+.inlineFrame .none h2 {
+  margin: 10px 0 4px;
+}
+.inlineFrame .none p {
+  margin-bottom: 10px;
+}
+.inlineFrame .actions {
+  max-width: 360px;
+}
+.prompts .textbtn {
+  padding: 5px 10px;
+}
+@media (max-width: 1080px) {
+  .welcome .leftTwo {
+    left: 5%;
+  }
+  .welcome .rightTwo {
+    right: 5%;
+  }
+  .welcome .leftOne {
+    left: 10%;
+    top: 32px;
+  }
+  .welcome .rightOne {
+    right: 10%;
+    top: 32px;
+  }
+}
+@media (max-width: 860px) {
+  .welcome .leftTwo {
+    left: 2%;
+  }
+  .welcome .rightTwo {
+    right: 2%;
+  }
+  .inlineAmount {
+    gap: 15px;
+  }
+  .dealSave b {
+    font-size: 22px;
+  }
+  .inlineAmount h3 {
+    font-size: 19px;
+  }
+  .inlineAmount p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 735px) {
+  .inlineFrame {
+    margin: 0 9px 12px;
+    padding: 14px;
+  }
+  .inlineAmount {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .inlineAmount > div:first-child {
+    grid-column: 1/-1;
+  }
+  .inlineAmount h3 {
+    font-size: 18px;
+  }
+  .inlineAmount .purple {
+    padding: 6px 10px;
+    min-height: 35px;
+    font-size: 13px;
+  }
+  .inlineRec small {
+    font-size: 13px;
+  }
+  .dealSave {
+    font-size: 13px;
+    margin: 0;
+  }
+  .inlineAmount p {
+    font-size: 13px;
+  }
+  .inlineAmount p b {
+    font-size: 17px;
+  }
+  .inlineRec .inlineTools {
+    gap: 8px 13px;
+  }
+  .inlineFrame .between button {
+    font-size: 13px;
+  }
+  .assistBar {
+    grid-template-columns: 36px 1fr 1.3fr 1.3fr;
+  }
+  .assistBar .assistTitle {
+    grid-column: 2/4;
+  }
+  .quickPicks .brandPill:first-child {
+    width: 100%;
+  }
+  .quickPicks .brandPill:nth-child(2) {
+    width: 100%;
+    grid-column: 3;
+  }
+  .quickPicks .brandPill:nth-child(3) {
+    grid-column: 4;
+  }
+  .quickPicks .purple {
+    grid-column: 4;
+  }
+  .prompts .textbtn {
+    padding: 5px 7px;
+  }
+  .prompts {
+    justify-content: center;
+    gap: 4px;
+  }
+  .A .prompts {
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .prompts {
+    justify-content: start;
+  }
+  .prompts .textbtn {
+    padding: 4px 5px;
+    font-size: 11px;
+  }
+  .inlineAmount .purple {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .dealSave b {
+    font-size: 18px;
+  }
+  .quickPicks .purple .icon {
+    display: none;
+  }
+  .inlineAmount p {
+    font-size: 12px;
+  }
+  .inlineAmount p b {
+    font-size: 14px;
+  }
+  .assistBar {
+    grid-template-columns: 30px 1fr 1.3fr 1.3fr;
+  }
+}
+.otherOffer {
+  color: var(--violet);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+  gap: 3px;
+}
+.otherOffer:hover {
+  text-decoration: underline;
+}
+.otherOffer .icon {
+  width: 14px;
+}
+.inlineRec .otherOffer {
+  font-size: 13px;
+}
+.inlineRec .between small {
+  overflow-wrap: anywhere;
+}
+.inlineRec .inlineTools {
+  gap: 6px 14px;
+}
+.inlineRec .inlineTools button {
+  font-size: 13px;
+}
+.B .artBrand {
+  right: 2%;
+}
+.choiceHint {
+  border: 1px solid #f0ddbe;
+  background: #fffbf5;
+  padding: 14px 16px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+}
+.choiceHint > b {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.choiceHint > b svg {
+  color: #cb7612;
+}
+.choiceHint .between {
+  font-size: 14px;
+}
+.choiceHint input {
+  width: 100%;
+  accent-color: #c0620b;
+  cursor: pointer;
+  margin: 12px 0 0;
+}
+.choiceHint p {
+  font-size: 14px;
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+.choiceHint small {
+  font-size: 13px;
+  display: block;
+}
+.choiceHint .refs {
+  margin-top: 4px;
+}
+.choiceHint .kv {
+  padding: 6px 0;
+}
+.choiceHint .kv b {
+  white-space: nowrap;
+}
+.choiceHint .kv span {
+  flex: 1;
+}
+.dialogBody .kv b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+.realPlan {font-size:14px;line-height:1.65;margin:6px 0 10px}
+.realPlan p {background:#f4f1ff;border-radius:10px;padding:9px 12px;margin:0 0 8px;color:#494063}
+.realPlan > div {display:flex;flex-wrap:wrap;gap:5px 16px}
+.realPlan a {font-weight:650;color:#5133b3;text-decoration:underline;text-underline-offset:4px;padding:4px 0}
+.recommend .realPlan {margin:0}
+</style></head>
+ <body id="top" class="B">    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="spark" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M9.2 3.5Q10 3.5 10.4 6Q11.4 11.1 17 12Q19 12.5 17 13.4Q11.4 14.3 10 20.3Q9.2 23.4 8.4 20.3Q7.1 14.3 1.8 13.4Q-.6 12.5 1.8 12Q7 11.1 8.1 6Q8.5 3.5 9.2 3.5M18 0Q18.6 0 18.8 1.5Q19.3 4.2 22.5 4.8Q24 5.4 22.5 6Q19.2 6.7 18.6 10Q18 11.5 17.4 10Q16.8 6.7 13.6 6Q12 5.4 13.6 4.8Q16.7 4.2 17.2 1.5Q17.4 0 18 0M20 15Q20.5 18.4 24 19Q20.5 19.6 20 23Q19.4 19.6 16 19Q19.4 18.4 20 15"
+          />
+        </symbol>
+        <symbol id="user" viewBox="0 0 24 24">
+          <circle cx="12" cy="7.5" r="4.25" />
+          <path d="M3.5 21a8.5 7 0 0 1 17 0z" />
+        </symbol>
+        <symbol id="headset" viewBox="0 0 24 24">
+          <path d="M3 14v-3a9 9 0 0 1 18 0v5q0 5-7 5h-2" />
+          <rect x="2" y="10" width="5" height="8" rx="2.2" />
+          <rect x="17" y="10" width="5" height="8" rx="2.2" />
+        </symbol>
+        <symbol id="sliders" viewBox="0 0 24 24">
+          <path d="M2 5h4m5 0h11M2 12h12m5 0h3M2 19h5m5 0h10" />
+          <circle cx="8.5" cy="5" r="2.3" />
+          <circle cx="16.5" cy="12" r="2.3" />
+          <circle cx="9.5" cy="19" r="2.3" />
+        </symbol>
+        <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.7 8" /></symbol>
+        <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+        <symbol id="bars" viewBox="0 0 24 24">
+          <rect x="3" y="8" width="4" height="13" rx="1" />
+          <rect x="10" y="3" width="4" height="18" rx="1" />
+          <rect x="17" y="12" width="4" height="9" rx="1" />
+        </symbol>
+        <symbol id="compareIcon" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="8" height="16" rx="2" />
+          <rect x="14" y="4" width="8" height="16" rx="2" />
+        </symbol>
+        <symbol id="bulb" viewBox="0 0 24 24">
+          <path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8zM10 21h4M9 9q0-2 2-3" />
+        </symbol>
+        <symbol id="shield" viewBox="0 0 24 24">
+          <path d="m12 2 8 3v6q-.5 7.5-8 11-7.5-3.5-8-11V5zM8 11l3 3 5-5" />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20" /></symbol>
+        <path id="glint" d="M0-17Q2-2 14 0Q2 2 0 17Q-2 2-14 0Q-2-2 0-17" />
+        <linearGradient id="hot" x2=".75" y2="1">
+          <stop stop-color="#ff9585" />
+          <stop offset=".27" stop-color="#ff5246" />
+          <stop offset=".71" stop-color="#f00a22" />
+          <stop offset="1" stop-color="#b20019" />
+        </linearGradient>
+        <radialGradient id="pearl" cx=".38" cy=".24" r=".82">
+          <stop stop-color="#fff" />
+          <stop offset=".55" stop-color="#fffdfd" />
+          <stop offset=".8" stop-color="#f4e9eb" />
+          <stop offset=".93" stop-color="#dccdd4" />
+          <stop offset="1" stop-color="#fff3ef" />
+        </radialGradient>
+      </defs>
+    </svg>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="signal" viewBox="0 0 24 24">
+          <path d="M4 20v-4m5 4v-8m5 8V8m5 12V4" stroke-width="2.6" />
+        </symbol>
+        <symbol id="calendar" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="3" />
+          <path d="M7 3v5m10-5v5M3 11h18m-13 5h3" />
+        </symbol>
+        <symbol id="gift" viewBox="0 0 24 24">
+          <path d="M4 12v9h16v-9M12 8v13M12 8C12-1 1 2 6 7q1 1 6 1c0-9 11-6 6-1q-1 1-6 1" />
+          <rect x="2" y="8" width="20" height="4" rx="1" />
+        </symbol>
+        <symbol id="searchIcon" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="7.5" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <linearGradient id="lilac" x2=".7" y2="1">
+          <stop stop-color="#efcaff" />
+          <stop offset=".5" stop-color="#aa84ff" />
+          <stop offset="1" stop-color="#7545ed" />
+        </linearGradient>
+        <linearGradient id="sun" x2=".5" y2="1">
+          <stop stop-color="#fff0a3" />
+          <stop offset=".5" stop-color="#ffbc51" />
+          <stop offset="1" stop-color="#fc5d22" />
+        </linearGradient>
+        <linearGradient id="pink" x2=".75" y2="1">
+          <stop stop-color="#ffc5cc" />
+          <stop offset=".48" stop-color="#ff7482" />
+          <stop offset="1" stop-color="#ec1639" />
+        </linearGradient>
+        <symbol id="art588" viewBox="0 0 116 102">
+          <g transform="rotate(-12 58 54)">
+            <rect x="22" y="36" width="72" height="53" rx="10" fill="url(#pink)" />
+            <rect x="26" y="39" width="64" height="47" rx="8" fill="none" stroke="#ffc9cc" opacity=".5" />
+            <path
+              d="M58 34C38-6 9 33 58 34C77-6 108 33 58 34"
+              stroke="url(#hot)"
+              stroke-width="8"
+              fill="none"
+            />
+            <rect x="17" y="31" width="82" height="20" rx="6" fill="url(#hot)" stroke="#ffb4b1" />
+            <rect x="50" y="31" width="16" height="58" rx="3" fill="url(#gold)" />
+          </g>
+          <use href="#glint" transform="translate(13 25) scale(.55)" fill="#ff8393" />
+          <use href="#glint" transform="translate(101 69) scale(.6)" fill="#ff9446" />
+        </symbol>
+        <symbol id="art599" viewBox="0 0 116 102">
+          <g transform="rotate(12 56 55)">
+            <rect x="25" y="16" width="70" height="74" rx="19" fill="url(#pink)" />
+            <rect
+              x="19"
+              y="12"
+              width="70"
+              height="74"
+              rx="19"
+              fill="url(#hot)"
+              stroke="#ffac96"
+              stroke-width="2"
+            />
+            <path d="M25 36Q25 19 42 18H67" fill="none" stroke="white" opacity=".5" stroke-width="2.5" />
+          </g>
+          <path
+            d="M64 20 37 56H53L47 81 78 43H60Z"
+            fill="#b92211"
+            stroke="#b92211"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M61 17 34 53H50L44 78 75 40H57Z"
+            fill="url(#gold)"
+            stroke="#fff5c2"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <use href="#glint" transform="translate(98 19) scale(.6)" fill="#ffa338" />
+          <use href="#glint" transform="translate(13 74) scale(.47)" fill="#ff776e" />
+        </symbol>
+        <symbol id="art666" viewBox="0 0 116 102">
+          <g transform="rotate(-11 58 54)">
+            <rect x="18" y="29" width="84" height="58" rx="15" fill="#603be2" />
+            <rect
+              x="13"
+              y="23"
+              width="85"
+              height="59"
+              rx="15"
+              fill="url(#lilac)"
+              stroke="#e9cdff"
+              stroke-width="2"
+            />
+            <path d="M19 43Q19 29 34 29H71" fill="none" stroke="white" opacity=".48" stroke-width="2" />
+            <path d="M47 40V67L70 54Z" fill="white" stroke="white" stroke-width="5" stroke-linejoin="round" />
+          </g>
+          <use href="#glint" transform="translate(94 15) scale(.55)" fill="#bf83ff" />
+          <use href="#glint" transform="translate(17 16) scale(.4)" fill="#ffa34c" />
+        </symbol>
+      </defs>
+    </svg><header><div class="bar">        <a class="logo" href="#top" aria-label="遠傳，回到頁首">
+          <img
+            src="data:image/png;base64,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"
+            alt="遠傳 FET"
+          />
+        </a><nav id="nav" aria-label="主要功能"></nav><div class="switch" aria-label="切換原型"><button data-go="mode:A" aria-label="A 資費頁">A<span> 資費頁</span></button><button data-go="mode:B" aria-label="B AI 專頁">B<span> AI 專頁</span></button></div><button class="userBtn row" data-go="profile"><svg class="icon"><use href="#user"/></svg><span id="userText">我的條件</span></button></div></header>
+ <main id="page"></main><footer><button data-go="guide">A/B 體驗測試</button>　·　<button data-go="sources">資料來源與計算方式</button><br>遠傳電信　｜　互動原型・2026/12/21 公開資料快照・本機規則模擬</footer>
+ <div id="trial" hidden></div><div id="toast" role="status" hidden></div><dialog id="pop" aria-labelledby="popTitle"><div class="dialogHead between"><button class="close" id="back" data-go="back" aria-label="上一步">‹</button><h2 id="popTitle"></h2><button class="close" data-go="close" aria-label="關閉"><svg class="icon"><use href="#x"/></svg></button></div><div class="dialogBody" id="body"></div></dialog>
+ <script>const modeAtStart='B',art={"bot":"            <svg viewBox=\"0 0 160 148\" class=\"bot\" aria-hidden=\"true\">\n              <defs>\n                <linearGradient id=\"visor\" x2=\".4\" y2=\"1\">\n                  <stop stop-color=\"#6e6378\" />\n                  <stop offset=\".4\" stop-color=\"#302839\" />\n                  <stop offset=\"1\" stop-color=\"#171520\" />\n                </linearGradient>\n                <linearGradient id=\"eye\" x2=\"0\" y2=\"1\">\n                  <stop stop-color=\"#fff2e3\" />\n                  <stop offset=\"1\" stop-color=\"#ff6c6c\" />\n                </linearGradient>\n                <filter id=\"blur\"><feGaussianBlur stdDeviation=\"3\" /></filter>\n              </defs>\n              <ellipse cx=\"81\" cy=\"139\" rx=\"34\" ry=\"3.3\" fill=\"#ca365b\" opacity=\".16\" filter=\"url(#blur)\" />\n              <g transform=\"rotate(-9 80 76)\">\n                <path d=\"M81 34V14\" stroke=\"#e4414e\" stroke-width=\"4\" />\n                <circle cx=\"81\" cy=\"13\" r=\"8\" fill=\"url(#hot)\" />\n                <ellipse cx=\"79\" cy=\"10\" rx=\"3\" ry=\"1.6\" fill=\"white\" opacity=\".8\" />\n                <path d=\"M46 99C41 137 104 151 111 98Z\" fill=\"url(#pearl)\" stroke=\"#fce2e5\" />\n                <path d=\"M56 100Q76 118 103 102\" fill=\"none\" stroke=\"#ec2633\" stroke-width=\"5\" />\n                <ellipse\n                  cx=\"35\"\n                  cy=\"109\"\n                  rx=\"10\"\n                  ry=\"17\"\n                  transform=\"rotate(37 35 109)\"\n                  fill=\"url(#pearl)\"\n                  stroke=\"#f7d8da\"\n                />\n                <ellipse\n                  cx=\"125\"\n                  cy=\"103\"\n                  rx=\"10\"\n                  ry=\"18\"\n                  transform=\"rotate(45 125 103)\"\n                  fill=\"url(#pearl)\"\n                  stroke=\"#f7d8da\"\n                />\n                <g fill=\"url(#hot)\">\n                  <rect x=\"13\" y=\"54\" width=\"23\" height=\"36\" rx=\"11\" />\n                  <rect x=\"122\" y=\"53\" width=\"22\" height=\"36\" rx=\"11\" />\n                </g>\n                <path\n                  d=\"M24 72C24 33 46 26 79 26S134 35 134 71C134 97 114 108 80 108S24 99 24 72\"\n                  fill=\"url(#pearl)\"\n                  stroke=\"#fce6e1\"\n                />\n                <path\n                  d=\"M39 72C39 51 53 46 86 46Q127 46 127 72C127 92 108 95 85 95S39 92 39 72\"\n                  fill=\"url(#visor)\"\n                  stroke=\"#efe1e5\"\n                  stroke-width=\"2\"\n                />\n                <path d=\"M46 63Q53 46 96 49\" stroke=\"white\" stroke-width=\"2\" fill=\"none\" opacity=\".42\" />\n                <g fill=\"url(#eye)\">\n                  <rect x=\"62\" y=\"60\" width=\"9.5\" height=\"18\" rx=\"5\" />\n                  <rect x=\"102\" y=\"60\" width=\"9.5\" height=\"18\" rx=\"5\" />\n                </g>\n                <path\n                  d=\"M81 76Q87 84 93 76\"\n                  stroke=\"#ffb9b7\"\n                  stroke-width=\"3.2\"\n                  fill=\"none\"\n                  stroke-linecap=\"round\"\n                />\n                <path d=\"M72 116h19l-4-3\" fill=\"none\" stroke=\"#f22e2d\" stroke-width=\"2.5\" />\n              </g>\n              <use href=\"#glint\" transform=\"translate(16 37) scale(.72)\" fill=\"url(#hot)\" />\n              <use href=\"#glint\" transform=\"translate(142 28) scale(.47)\" fill=\"#ff926f\" />\n            </svg>","sim":"        <svg class=\"sim\" viewBox=\"0 0 270 232\" aria-hidden=\"true\">\n          <defs>\n            <linearGradient id=\"face\" x1=\".25\" y1=\"0\" x2=\".85\" y2=\"1\">\n              <stop stop-color=\"#ff8472\" />\n              <stop offset=\".29\" stop-color=\"#ff4640\" />\n              <stop offset=\".56\" stop-color=\"#ff1c30\" />\n              <stop offset=\"1\" stop-color=\"#de0022\" />\n            </linearGradient>\n            <linearGradient id=\"edge\" x1=\".95\" x2=\"1\" y2=\"1\">\n              <stop stop-color=\"#ffb69e\" />\n              <stop offset=\".23\" stop-color=\"#fff1de\" />\n              <stop offset=\".34\" stop-color=\"#fd6256\" />\n              <stop offset=\".86\" stop-color=\"#c4001d\" />\n              <stop offset=\".93\" stop-color=\"#f61c29\" />\n              <stop offset=\"1\" stop-color=\"#b6001c\" />\n            </linearGradient>\n            <linearGradient id=\"gold\" x1=\".2\" x2=\".8\" y2=\"1\">\n              <stop stop-color=\"#ffc679\" />\n              <stop offset=\".25\" stop-color=\"#ffedbd\" />\n              <stop offset=\".43\" stop-color=\"#ffda78\" />\n              <stop offset=\".65\" stop-color=\"#ffbe52\" />\n              <stop offset=\"1\" stop-color=\"#ffea94\" />\n            </linearGradient>\n            <linearGradient id=\"loop\">\n              <stop stop-color=\"#ff9e93\" stop-opacity=\".5\" />\n              <stop offset=\".46\" stop-color=\"#ffd6cf\" />\n              <stop offset=\"1\" stop-color=\"#ff6772\" />\n            </linearGradient>\n            <filter id=\"fuzz\" x=\"-60%\" y=\"-200%\" width=\"220%\" height=\"500%\">\n              <feGaussianBlur stdDeviation=\"7\" />\n            </filter>\n            <path\n              id=\"simShape\"\n              d=\"M15 0H78Q84 0 89 5L115 31Q120 36 120 42V137Q120 152 105 152H15Q0 152 0 137V15Q0 0 15 0\"\n            />\n          </defs>\n          <ellipse cx=\"141\" cy=\"201\" rx=\"69\" ry=\"8\" fill=\"#ed3048\" filter=\"url(#fuzz)\" opacity=\".2\" />\n          <ellipse\n            cx=\"145\"\n            cy=\"117\"\n            rx=\"122\"\n            ry=\"32\"\n            fill=\"none\"\n            stroke=\"url(#loop)\"\n            stroke-width=\"1.3\"\n            transform=\"rotate(-21 145 117)\"\n            opacity=\".75\"\n          />\n          <g transform=\"translate(101 23) rotate(13) skewX(-3)\">\n            <use href=\"#simShape\" transform=\"translate(8 4)\" fill=\"url(#edge)\" />\n            <use href=\"#simShape\" transform=\"translate(4 2)\" fill=\"url(#edge)\" />\n            <use href=\"#simShape\" fill=\"url(#face)\" stroke=\"#ff9393\" stroke-width=\"1.6\" />\n            <path\n              d=\"M2 59V15Q2 2 15 2H78Q82 2 86 5\"\n              stroke=\"#fff\"\n              stroke-width=\"2.2\"\n              opacity=\".7\"\n              fill=\"none\"\n            />\n            <path d=\"M3 115Q41 60 111 32L87 7Q83 3 76 3H15Q3 3 3 15Z\" fill=\"white\" opacity=\".08\" />\n            <text\n              x=\"20\"\n              y=\"68\"\n              fill=\"#d40023\"\n              opacity=\".55\"\n              style=\"font: bold 52px Arial; letter-spacing: -3px\"\n            >\n              5G\n            </text>\n            <text x=\"19\" y=\"65\" fill=\"white\" style=\"font: bold 52px Arial; letter-spacing: -3px\">5G</text>\n            <g transform=\"translate(31 87)\">\n              <rect y=\"1\" width=\"58\" height=\"43\" rx=\"8\" fill=\"#b8351c\" />\n              <rect width=\"58\" height=\"42\" rx=\"8\" fill=\"url(#gold)\" stroke=\"#fff1b3\" stroke-width=\"1.6\" />\n              <path\n                d=\"M17 0v11l-4 4H0m41-15v11l4 4h13M0 27h13l4 4v11m24 0V31l4-4h13M13 15v12m32-12v12M17 11h24M17 31h24\"\n                stroke=\"#c47925\"\n                stroke-width=\"1.6\"\n                fill=\"none\"\n              />\n            </g>\n          </g>\n          <path d=\"M31 154C24 199 255 109 259 78\" stroke=\"url(#loop)\" stroke-width=\"3\" fill=\"none\" />\n          <path d=\"M31 152C24 197 255 107 259 76\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" />\n          <circle cx=\"57\" cy=\"166\" r=\"8.5\" fill=\"url(#hot)\" />\n          <circle cx=\"55\" cy=\"162\" r=\"2.2\" fill=\"#ffdfcb\" />\n          <use href=\"#glint\" transform=\"translate(55 72) scale(.94)\" fill=\"url(#hot)\" />\n          <use href=\"#glint\" transform=\"translate(36 95) scale(.48)\" fill=\"#ffb383\" />\n          <use href=\"#glint\" transform=\"translate(225 150) scale(.82)\" fill=\"url(#hot)\" />\n          <circle cx=\"235\" cy=\"49\" r=\"5\" fill=\"url(#hot)\" opacity=\".65\" />\n        </svg>","wave":"      <svg class=\"swoosh\" viewBox=\"0 0 1440 230\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n        <defs>\n          <linearGradient id=\"streak\">\n            <stop stop-color=\"#fff\" stop-opacity=\"0\" />\n            <stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".88\" />\n            <stop offset=\"1\" stop-color=\"#ff475c\" stop-opacity=\".6\" />\n          </linearGradient>\n        </defs>\n        <path d=\"M330 230Q1050 177 1440 -170V-100Q1190 117 330 230\" fill=\"white\" opacity=\".6\" />\n        <path d=\"M710 240Q1220 120 1440 0V240Z\" fill=\"url(#streak)\" opacity=\".62\" />\n        <g id=\"waves\" stroke=\"url(#streak)\" fill=\"none\"></g>\n      </svg>"};
+// 2026-12-21 官網快照。來源不等於個人可申辦資格。金額為新臺幣。
+const asOf = '2026/12/21';
+const F = 'https://www.fetnet.net',
+  TW = F + '/content/cbu/tw/',
+  D = TW + 'digital-services/',
+  O = D + 'OTT/',
+  P = TW + 'promotion/',
+  M = P + 'Digital-Service/payment/',
+  E = F + '/estore/';
+const eventURL = (n) => E + 'event?event_id=' + n + '&co_type=NC';
+const sources = {
+  ott: ['訂閱趣總覽', D + 'OTT.html'],
+  en: ['影音電玩', O + 'entertainment.html'],
+  tools: ['智能工具', O + 'tools.html'],
+  life: ['生活旅行', O + 'lifestyle.html'],
+  read: ['親子學習', O + 'digital-reading.html'],
+  promos: ['優惠專區', TW + 'promotion.html'],
+  campaign: ['12 月訂閱趣活動', M + 'ott/index.html'],
+  pay: ['代收總覽', D + 'payment.html'],
+  plans: ['5G 單門號與 12 月條款', E + 'exclusive/5g.html'],
+  four: ['4G 單門號', E + 'exclusive/499.html'],
+  renew: ['單門號續約與資格', E + 'retention/simalone.html'],
+  youth: ['青春同行 588 條款', E + 'exclusive/segment/youth/index.html'],
+  yg: ['588 好禮與舊訂閱 FAQ', E + 'exclusive/segment/youth/gift.html'],
+  np588: ['588 賣場', eventURL(188067682)],
+  senior: ['優雅樂活 666 條款', E + 'exclusive/segment/lohas/index.html'],
+  np666: ['666 Netflix 賣場', eventURL(169956440)],
+  bill: ['599 金好用賣場', eventURL(185450401)],
+  music: ['599 Spotify 賣場', eventURL(169919058)],
+  video: ['599 friDay 賣場', eventURL(185450447)],
+  shop: ['599 月月購賣場', eventURL(121617501)],
+  circle: ['遠傳心生活', TW + 'lifecircle.html'],
+  app: ['心生活會員福利', TW + 'lifecircle/appinfo.html'],
+  vip: ['VIP 影音三選一、訂閱價格', P + 'lifecircle/video_gift/index.html'],
+  cc: ['遠傳幣使用指南', P + 'lifecircle/fcoin_intro/index.html'],
+  coupon: ['遠傳幣帳單折抵金', P + 'lifecircle/fcoin_billcoupon/index.html'],
+  card: ['friDay 聯名卡權益', TW + 'lifecircle/co-branding-card/index.html'],
+  yt: ['YouTube 代收切換', O + 'ytp.html'],
+  ytp: ['YouTube 台灣原廠', 'https://www.youtube.com/premium?gl=TW&hl=zh-TW'],
+  sp: ['遠傳 Spotify', D + 'spotify/index.html'],
+  spp: ['Spotify 台灣原廠', 'https://www.spotify.com/tw/premium/'],
+  nf: ['Netflix 代收切換', O + 'Netflix.html'],
+  nfp: ['Netflix 台灣原廠', 'https://help.netflix.com/zh-tw/node/24926'],
+  nfreg: ['Netflix 首訂登錄', M + 'netflix/index.html'],
+  fr: ['friDay 影音專區', O + 'friday-video.html'],
+  kk: ['KKBOX 活動', M + 'kkbox149/index.html'],
+  apple: ['Apple 帳單代收', D + 'payment/applepay.html'],
+  ap: ['Apple 台灣', 'https://www.apple.com/tw/icloud/'],
+  go: ['Google One 代收', O + 'google-one.html'],
+  gp: ['Google One 台灣', 'https://one.google.com/about/plans?hl=zh-TW'],
+  google: ['Google 帳單代收', D + 'payment/googlepay.html'],
+  msp: ['Microsoft 登錄', M + 'm365/index.html'],
+};
+// name, public prices, important qualification / migration notes, source keys or URL
+const directory = {
+  影音與音樂: [
+    [
+      'YouTube Premium',
+      '網頁個人 $199、家庭 $479、雙人 $299、學生 $119／月；遠傳列 iOS 個人 $260、家庭 $630',
+      '已有訂閱可沿用原帳號。Android 從 Google Play 的付款與訂閱設定遠傳；iOS 在 Apple 帳號新增行動電話帳單代付。先查原扣款管道；網頁直扣、預付年約不保證能直接切換。599 為代收共用上限，非免整筆月費。VIP 券限個人或家庭。',
+      'ytp yt vip bill',
+    ],
+    [
+      'YouTube Music',
+      'Premium 內含音樂權益；另購實價依帳戶',
+      '已付 YouTube Premium 先確認有沒有重複買音樂服務；不再額外計算一份節省。',
+      'yt ytp',
+    ],
+    [
+      'Spotify Premium',
+      '個人 $168、學生 $88、雙人 $228、家庭 $298／月',
+      '指定 599、588 的音樂禮只認個人 $168。舊會員更新付款資料；Google Play 舊訂需先停續訂並等到期，再以原帳號循 Spotify 付款路徑改遠傳代收。試用未扣款的月份不補。',
+      'sp spp music youth',
+    ],
+    [
+      'Netflix',
+      '基本 $290、標準 $380、高級 $460／月',
+      '原帳號在網頁管理付款資訊改遠傳 FET。666 每期最多折 $290；另有高級版首次指定代收登錄首月 88 折（每月前 200 名），不預設可疊加。',
+      'nfp nf np666 nfreg',
+    ],
+    [
+      'friDay 影音',
+      '影劇暢看 $199／月',
+      '599 要同簽主約及影音約，限一次、不併其他優惠；提前終止可能兩約都要付違約金。期滿 $199 自動續扣。既有內購／通路約先查效期及能否銜接。另有指定序號前 30 天體驗。',
+      'fr video vip',
+    ],
+    [
+      'KKBOX',
+      '活動頁列原價 $159，符合條件前 2 個月 $0，之後 $149／月',
+      '標題寫新戶；條款列付費、非付費會員可開通，一帳號一次。既有會員確認是否已領、原扣款何時停。',
+      'kk',
+    ],
+    [
+      'LINE MUSIC',
+      '月付 $30 起，首次 30 天免費',
+      '以 LINE MUSIC 判斷首次資格，期滿續扣；下一次扣款前一天完成取消。',
+      O + 'line-music.html',
+    ],
+    [
+      '遠傳來電答鈴',
+      '$30／月',
+      '申辦送一首自選答鈴，選曲加購另看服務頁。',
+      'https://rbtmartech.fetnet.net/home/index',
+    ],
+    [
+      'CATCHPLAY+',
+      '專區標示 81 折，價格依購買頁',
+      '不以折數推算月租。既有訂閱先查兌換資格及效期。',
+      O + 'catchplay.html',
+    ],
+    ['巴哈姆特動畫瘋', '30 天無廣告 $95（原 $99）', '購買序號後兌換，不視為每月自動扣款。', O + 'ani-gamer.html'],
+    [
+      'VerticalDrama 直看吧',
+      '專區標示最低 69 折，實價依商品',
+      '心生活票券匣取序號，至直看吧 App 兌換；超商券不列作現金。',
+      O + 'vertical-drama.html',
+    ],
+    [
+      'PlayStation Plus',
+      '指定代收單筆滿 $290 折 $50',
+      '至 2026/12/31，須登錄，每月限 200 名。既有帳號可改付款，優惠另核。',
+      M + 'psn/index.html',
+    ],
+    [
+      'Xbox Game Pass',
+      '前 14 天 $30，續訂每月 $239 起',
+      '試用資格由 Microsoft 認定；確認版本與自動續訂。',
+      O + 'xbox.html',
+    ],
+  ],
+  '雲端與 AI': [
+    [
+      'iCloud+',
+      '50GB $30、200GB $90、2TB $300、6TB $900、12TB $1,790／月',
+      '沿用 Apple 帳號，確認行動電話帳單代付順位、家庭付款人及實際代收。與其他合格項目共用額度。',
+      'ap apple bill',
+    ],
+    [
+      'Google One／Google AI',
+      '100GB $65、AI Plus 2TB $330、AI Pro 5TB $650／月',
+      '原帳號查 Google Play 實際付款工具，確認可用遠傳代收。12 月 AI Plus 一年免費為抽獎，不是人人可得。',
+      'go gp campaign',
+    ],
+    [
+      'ChatGPT／Gemini 等 App 訂閱',
+      '依商店、版本與現有帳單',
+      '588 以 App Store 或 Google Play 內購、錢包綁遠傳代收為限。已代收可自動折；網頁刷卡不適用。先確認舊訂到期，再決定是否改管道。',
+      'yg youth',
+    ],
+    [
+      'Microsoft 365 家用',
+      '年約 $4,190，頁面列首月免費',
+      '單筆滿 $2,000 送 $100 需指定代收及登錄，每月前 100 名；原年約先查效期。',
+      'ms msp',
+    ],
+    [
+      '威力導演 365',
+      '單月 $665（原 $700）、單年 $1,880（原 $1,980）',
+      '依購買期別及兌換規則，既有序號能否展延須先確認。',
+      O + 'pdr365-myedit.html',
+    ],
+    [
+      'MyEdit',
+      '音訊及圖片組合 3 個月 $570（原 $600）',
+      '套裝按季計，不視為每月直接折 $570。',
+      O + 'pdr365-myedit.html',
+    ],
+  ],
+  通訊與安全: [
+    [
+      'Whoscall 進階版',
+      '個人月訂前 2 月免費，年訂折 $190',
+      '至 2026/12/31，指定賣場首次遠傳帳單訂購，期滿續扣；不將年訂折抵算為月折。',
+      M + 'whoscall/index.html',
+    ],
+    [
+      '來電過濾',
+      '活動首月 $0，次月起 $30',
+      '至 2026/12/31，個人月租門號，企業戶不適用；需主動取消。',
+      O + 'phoneFilter.html',
+    ],
+    [
+      '防駭心守護',
+      '單人 $50、雙人 $90、家庭 $200／月',
+      '首購與指定月租可有 3 個月優惠，依資格；期滿續扣。',
+      D + 'safe-surf/antivirus.html',
+    ],
+    [
+      '兒少心守護',
+      '單人 $50、雙人 $90、家庭 $200／月',
+      '家長門號訂購，綁孩子的遠傳門號；首次申辦 3 個月優惠後續扣。',
+      D + 'safe-surf/parental.html',
+    ],
+    ['數位萬事通', '雙人 $129／月；另有 3 日 $39', '月租自動續扣；3 日計次到期自動終止。', D + 'smartplus.html'],
+    ['限定來電', '優雅樂活加購 $10／月，原 $30', '限指定組合，須先確認是否有需要限制來電。', 'senior'],
+  ],
+  生活與學習: [
+    ['導航王 TM', '半年 $360、年 $590', '序號方案，先查裝置及原訂閱到期日。', O + 'naviking.html'],
+    [
+      'World Gym',
+      '單月單點 $780、Express $580',
+      '單月序號，非長約；須另查既有會員限制與兌換期限。',
+      O + 'worldgym.html',
+    ],
+    ['潔衣家', '每月 $219 起', '月租型續扣，不綁約。', O + 'laundry.html'],
+    ['MoveV', '單月 $129', '遠傳月租用戶適用，取消當月仍收費。', D + 'movev.html'],
+    ['康軒學習網', '國中會考各科 $999（原 $3,200）', '課程序號按科購買，非固定月費。', O + 'knsh.html'],
+    [
+      'VoiceTube',
+      'Pro 月訂 $299（原 $340）、Hero 3 個月 $3,499（原 $3,900）',
+      '兩種服務內容不同，確認原帳號與開通方式。',
+      O + 'voicetube.html',
+    ],
+    ['翰林雲端 e 評量', '單科 $199 起', '指定課程開通，非電信月租折抵。', O + 'ehanlin.html'],
+    ['Dr.MVP', '3 堂 $888', '課程包，確認有效期限。', O + 'drmvp.html'],
+    ['Pubu 飽讀電子書', '每月 $99 起', '月租代收自動續扣，可由飽讀帳戶取消。', O + 'pubu.html'],
+    ['今周刊', '紙本半年 26 期 $1,490', '到期自動續扣，欲取消請洽今周刊。', O + 'businesstoday.html'],
+  ],
+  票券與活動: [
+    ['Steam Wallet、CoCoBar', '儲值卡／計次券', '非固定月費，不算訂閱節省。', 'en'],
+    [
+      'iRent、機場接送、高鐵假期、貴賓室',
+      '時數券、交通與旅遊單次優惠',
+      '依日期與通路報價，不列入每月總支出。',
+      'life',
+    ],
+    [
+      'Cofit、停車費代收',
+      '營養師諮詢、停車代繳活動',
+      '計次或首綁活動。停車金與 YouTube 體驗另有登錄及名額限制。',
+      'life park',
+    ],
+    [
+      '遠傳 VIP 影音禮',
+      '1 遠傳幣換 1 張券，限量三選一',
+      'VIP／璀璨 VIP 至 2026/12/31。YouTube 個人或家庭每期折 $130、Netflix 最高 $145、friDay 指定自動續租 5 折，最多 6 期。VIP 不等於已領券。',
+      'vip app',
+    ],
+    [
+      '遠傳幣與聯名卡',
+      '折抵券每門號每月最高 $150',
+      '$30 倍數，限兌換門號；兌換不可取消。聯名卡自動扣繳一般最高 2.5% 回饋遠傳幣，券抵部分不回饋。',
+      'circle cc coupon card',
+    ],
+  ],
+};
+sources.ms = ['Microsoft 365', O + 'm365.html'];
+sources.park = ['停車代收', O + 'parking.html'];
+const library = Object.entries(directory).flatMap(([group, items]) =>
+  items.map(([name, price, note, refs], i) => {
+    if (refs.startsWith('https:')) {
+      const key = `${group.replace(/\s/g, '')}${i}`;
+      sources[key] = [name, refs];
+      refs = key;
+    }
+    return { group, name, price, note, refs };
+  }),
+);
+const services = {
+  yt: {
+    name: 'YouTube Premium',
+    short: 'YouTube',
+    refs: 'yt ytp vip bill',
+    variants: [
+      ['Android 個人', 199],
+      ['iOS 個人', 260],
+      ['Android 家庭', 479],
+      ['iOS 家庭', 630],
+      ['網頁直訂個人', 199],
+      ['學生', 119],
+      ['雙人', 299],
+    ],
+    help: '保留原帳號。Android 在 Google Play 的付款與訂閱改用遠傳；iOS 在 Apple 帳號新增行動電話帳單代付。網頁直訂、學生、雙人先確認轉換方式與轉後價格，本試算只計前四種指定商店代收情境。',
+  },
+  sp: {
+    name: 'Spotify Premium',
+    short: 'Spotify',
+    refs: 'sp spp music youth',
+    variants: [
+      ['個人・原廠直訂', 168],
+      ['個人・Google Play', 168],
+      ['學生', 88],
+      ['雙人', 228],
+      ['家庭', 298],
+    ],
+    help: '音樂禮限個人 $168。原會員在 Spotify 更新付款方式；原 Google Play 訂戶先取消自動續訂、等效期結束，再用原帳號從 Spotify 選遠傳代收。Android 選 Spotify 付款，不能選 Google Play 代收來領音樂禮。',
+  },
+  nf: {
+    name: 'Netflix',
+    short: 'Netflix',
+    refs: 'nf nfp np666 nfreg',
+    variants: [
+      ['基本', 290],
+      ['標準', 380],
+      ['高級', 460],
+    ],
+    help: '以原帳號登入 Netflix 網頁版，帳戶 → 管理付款資訊 → 遠傳 FET。666 最高折 $290，標準／高級須補差額。外部合作包或家庭他人付款先查原約，不能直接算成你的折抵。',
+  },
+  fr: {
+    name: 'friDay 影音',
+    short: 'friDay 影音',
+    refs: 'video fr vip',
+    variants: [
+      ['影劇暢看・可銜接', 199],
+      ['既有內購或通路合約', 199],
+    ],
+    help: '遠傳影音禮需同簽加值約，限一次。既有內購或通路合約須先確認能否銜接與是否需停續訂，勿重複開通。599 提前解約可能兩約都須付費；期滿續收 $199／月。',
+  },
+  ic: {
+    name: 'iCloud+',
+    short: 'iCloud+',
+    refs: 'apple ap',
+    variants: [
+      ['50 GB', 30],
+      ['200 GB', 90],
+      ['2 TB', 300],
+      ['6 TB', 900],
+      ['12 TB', 1790],
+    ],
+    help: '用本人 Apple 帳號，檢查家庭付款人及付款順位。改用行動電話帳單代付後，確認收據已走遠傳，才列入指定代收。',
+  },
+  go: {
+    name: 'Google One',
+    short: 'Google One',
+    refs: 'go gp google',
+    variants: [
+      ['100 GB', 65],
+      ['AI Plus 2 TB', 330],
+      ['AI Pro 5 TB', 650],
+    ],
+    help: '以原 Google 帳號確認方案，在訂閱付款方式選遠傳電信帳單。原年繳或網頁扣款須先核對下一次扣款日和適用管道。',
+  },
+  ai: {
+    name: '其他 App 內購',
+    short: '其他 App',
+    refs: 'youth yg google apple',
+    variants: [
+      ['已確認符合代收', 0],
+      ['網站刷卡／未確認', 0],
+    ],
+    help: '輸入本人實際月付，例如 ChatGPT、Gemini。只有透過指定商店內購、帳單由遠傳代收且確認適用的交易才可計入。網頁直接刷卡不適用。',
+  },
+  kk: {
+    name: 'KKBOX',
+    short: 'KKBOX',
+    refs: 'kk',
+    variants: [
+      ['一般月付', 159],
+      ['已享代收價', 149],
+    ],
+    help: '活動頁條款允許付費及非付費會員開通，但標題限新戶、每帳號一次。先查領取紀錄；此處保留原支出，不預扣首兩個月優惠。',
+  },
+};
+
+// All estimates are evaluated by this same monthly cash-flow model in A and B.
+const entry = (id, v = 0) => ({ v, cost: services[id].variants[v][1], status: 'old', months: 0, delay: 0 });
+const initial = () => ({
+  who: 'port',
+  term: 24,
+  gb: 20,
+  fee: 599,
+  budget: 0,
+  four: false,
+  subs: { yt: entry('yt') },
+  coins: 120,
+  coupon: 0,
+  card: 0,
+  vip: false,
+  remaining: 0,
+  spendRate: 60,
+});
+const people = { port: '攜碼', new: '新申辦', old4: '4G 續約', old5: '5G 續約' };
+const statusText = {
+  old: '已訂閱，願改指定付款',
+  want: '準備訂閱，願用指定付款',
+  stay: '維持原付款，不轉移',
+  free: '免費／別人付款／未打算買',
+};
+const planTypes = {
+  y: {
+    network: '5G',
+    fee: 588,
+    name: '青春同行',
+    gb: 32,
+    ref: 'youth yg np588',
+    desc: '限指定客戶，新辦、攜碼或 4G 續約。每月 24＋8 GB，用完本機最高 12 Mbps、熱點 5 Mbps。消費券與一次性流量不併入固定額度。',
+  },
+  m: {
+    network: '5G',
+    fee: 599,
+    name: '心 5G',
+    gb: 32,
+    ref: 'plans',
+    desc: '指定新辦／攜碼 24＋8 GB，用完本機最高 12 Mbps、熱點 5 Mbps。24 個月指定組合另有一次 88 GB，次月月底前安裝，最長 24 個月；未計入固定額度。',
+  },
+  n: {
+    network: '5G',
+    fee: 666,
+    name: '優雅樂活',
+    gb: 38,
+    ref: 'senior np666',
+    desc: 'Netflix 指定組合 30＋8 GB，超量本機最高 17 Mbps、熱點 10 Mbps。基本方案可全折，標準及高級需補差額。約滿恢復牌價。',
+  },
+  f: {
+    network: '4G',
+    fee: 499,
+    name: '4G 吃到飽',
+    gb: Infinity,
+    ref: 'four',
+    desc: '新辦／攜碼，24 個月，4G 上限 21 Mbps。可保留原有訂閱，不含本頁 5G 訂閱折抵。',
+  },
+};
+const offer = (id, group, term, kind, label, detail, ref, brand, limit = 0) => ({
+  id,
+  group,
+  term,
+  kind,
+  label,
+  detail,
+  ref,
+  brand,
+  limit,
+  ...Object.fromEntries(Object.entries(planTypes[group]).filter(([k]) => k !== 'ref')),
+});
+const offers = [
+  offer(
+    'bill',
+    'm',
+    24,
+    'bill',
+    '金好用',
+    '每期指定代收合計最多折 $150，依出帳順序折抵，未用完不遞延。',
+    'bill',
+    'yt',
+    150,
+  ),
+  offer(
+    'music',
+    'm',
+    24,
+    'sp',
+    'Spotify 暢聽',
+    '個人版每月折 $168，共 24 期；需指定 Spotify 代收，不含 Google Play 付款。',
+    'music',
+    'sp',
+    168,
+  ),
+  offer(
+    'video',
+    'm',
+    24,
+    'fr',
+    'friDay 影音',
+    '影劇暢看免月租 24 期，須同簽加值約。第 25 個月起每月 $199。',
+    'video',
+    'fr',
+    199,
+  ),
+  ...[12, 24, 30].map((n, i) =>
+    offer(
+      'shop' + n,
+      'm',
+      n,
+      'coin',
+      '遠傳幣月月購',
+      `共 ${[1700, 3400, 4500][i]} 遠傳幣，分期發放，不當作現金折扣。`,
+      'shop',
+      'coin',
+    ),
+  ),
+  ...[12, 30].flatMap((n, i) => [
+    offer(
+      'wallet' + n,
+      'y',
+      n,
+      'pool',
+      '商店代收金',
+      `App Store／Google Play 內購共用 $${i ? '4,000' : '2,000'}，${n} 個月內可分次折，啟用後三日內匯入。`,
+      'np588 yg youth',
+      'go',
+      i ? 4000 : 2000,
+    ),
+    offer(
+      'film' + n,
+      'y',
+      n,
+      'fr',
+      'friDay 影音',
+      `影劇暢看免月租 ${n} 期，約滿每月 $199。`,
+      'youth np588',
+      'fr',
+      199,
+    ),
+    offer(
+      'point' + n,
+      'y',
+      n,
+      'coin',
+      'OPENPOINT',
+      `${i ? 4000 : 2000} 點，與其他好禮擇一，未折入月租。`,
+      'np588',
+      'coin',
+    ),
+  ]),
+  offer(
+    'sp30',
+    'y',
+    30,
+    'sp',
+    'Spotify 暢聽',
+    '個人版每期最高折 $168，共 30 期，須改 Spotify 指定代收。',
+    'np588 youth',
+    'sp',
+    168,
+  ),
+  offer(
+    'data',
+    'y',
+    30,
+    'data',
+    '500 GB 流量包',
+    '30 個月共用 500 GB，非每月重送。流量到帳前及尖峰期仍可能降速。',
+    'np588 yg',
+    'data',
+  ),
+  offer(
+    'coin30',
+    'y',
+    30,
+    'coin',
+    '遠傳幣 4,000 枚',
+    '30 個月可選，依入帳效期使用，未折入月租。',
+    'np588',
+    'coin',
+  ),
+  offer(
+    'net',
+    'n',
+    30,
+    'nf',
+    'Netflix 暢看',
+    '指定代收每期最高折 $290，共 30 期。標準／高級版每期仍需付 $90／$170。',
+    'np666 senior',
+    'nf',
+    290,
+  ),
+  offer('four', 'f', 24, 'base', '自行訂閱', '僅比較 4G 月租與自訂支出；無 5G 訂閱折抵。', 'four', 'data'),
+];
+const findOffer = (id) => offers.find((o) => o.id === id);
+const isRenew = (s) => s.who.startsWith('old');
+const inUse = (x) => x && x.status !== 'free' && x.cost > 0;
+const covered = (id, x, o) => {
+  if (!inUse(x) || x.status === 'stay') return false;
+  const store = (id === 'yt' && x.v <= 3) || id === 'go' || id === 'ic' || (id === 'ai' && x.v === 0);
+  if (o.kind === 'pool') return store;
+  if (o.kind === 'bill') return store || id === 'nf';
+  if (o.kind === 'sp') return id === 'sp' && x.v <= 1 && x.cost === 168;
+  if (o.kind === 'nf') return id === 'nf';
+  if (o.kind === 'fr')
+    return id === 'fr' && x.v === 0 && x.cost === 199 && (!x.months || x.months >= o.term) && !x.delay;
+  return false;
+};
+function restrictions(o, s) {
+  const r = [];
+  if (isRenew(s)) {
+    if (o.group === 'y' && s.who === 'old5') r.push('588 續約限 4G 用戶');
+    if (o.group === 'm' || o.group === 'f') r.push('本次查到的新辦／攜碼組合，不套用至續約');
+    if (o.group === 'n') r.push('666 可詢續約，Netflix 贈案需登入確認');
+    if (o.group === 'y' && s.who === 'old4' && !['wallet30', 'sp30', 'point30'].includes(o.id))
+      r.push('4G 續約未確認有此組合');
+  }
+  if (s.term && s.term !== o.term) r.push(`此組合綁 ${o.term} 個月`);
+  if (s.budget && o.fee > s.budget) r.push('超過月租上限');
+  if (o.group === 'f' && !s.four) r.push('未勾選 4G');
+  if (s.gb > o.gb) r.push(`固定流量少 ${+(s.gb - o.gb).toFixed(1)} GB`);
+  if (o.kind === 'fr' && !covered('fr', s.subs.fr, o)) r.push('須確認可同簽並保留影音全期');
+  if (o.kind === 'sp' && !covered('sp', s.subs.sp, o)) r.push('須選 $168 個人版及指定付款');
+  if (o.kind === 'nf' && !covered('nf', s.subs.nf, o)) r.push('此組合需選 Netflix 及指定付款');
+  return r;
+}
+function quote(s, o) {
+  const items = Object.entries(s.subs).filter(([, x]) => inUse(x));
+  let pool = o.limit;
+  const rows = Array.from({ length: o.term }, (_, i) => {
+    const active = items.filter(([, x]) => !x.months || i < x.months);
+    const sum = (a) => a.reduce((n, [, x]) => n + x.cost, 0);
+    const billed = active.filter(([id, x]) => i >= x.delay && covered(id, x, o));
+    const charge = sum(billed),
+      diff = billed.reduce((v, [, x]) => v + x.cost - (x.before ?? x.cost), 0);
+    const oldPrice = active.reduce((v, [, x]) => v + (x.before ?? x.cost), 0);
+    const paidNow = active.reduce((v, [, x]) => v + (x.status === 'want' ? 0 : (x.before ?? x.cost)), 0);
+    const discount = Math.min(charge, o.kind === 'pool' ? pool : o.limit);
+    if (o.kind === 'pool') pool -= discount;
+    const phone = o.fee + charge - discount;
+    const outside = oldPrice + diff - charge;
+    return {
+      price: oldPrice,
+      charge,
+      discount,
+      phone,
+      outside,
+      solo: o.fee + oldPrice,
+      total: phone + outside,
+      now: s.fee + paidNow,
+    };
+  });
+  const sum = (key) => rows.reduce((n, r) => n + r[key], 0),
+    total = sum('total'),
+    save = sum('solo') - total;
+  return {
+    o,
+    rows,
+    total,
+    solo: sum('solo'),
+    now: sum('now'),
+    save,
+    credit: sum('discount'),
+    delta: sum('now') - total,
+    avg: total / o.term,
+    why: restrictions(o, s),
+    used: items
+      .filter(([id, x]) => covered(id, x, o) && x.delay < Math.min(o.term, x.months || o.term))
+      .map(([id]) => id),
+  };
+}
+function ranked(s) {
+  return offers
+    .map((o) => quote(s, o))
+    .sort(
+      (a, b) => a.avg - b.avg || a.o.term - b.o.term || Number(b.o.kind === 'coin') - Number(a.o.kind === 'coin'),
+    );
+}
+function best(s) {
+  return ranked(s).find((q) => !q.why.length);
+}
+function payment(s, row) {
+  const max = Math.floor(Math.min(150, s.coins, row.phone) / 30) * 30,
+    redeem = Math.min(s.coupon, max),
+    cash = row.phone - redeem;
+  const reward = s.card
+    ? Math.round(cash * 0.005) +
+      (s.card >= 2 ? Math.min(300, Math.round(cash * 0.02)) : 0) +
+      (s.card === 3 ? Math.min(200, Math.round(cash * 0.075)) : 0)
+    : 0;
+  return { max, redeem, cash, reward };
+}
+function potentials(s) {
+  return ranked({ ...s, term: 0 }).filter(
+    (q) =>
+      s.gb > q.o.gb &&
+      q.why.length === 1 &&
+      ((q.o.id === 'data' && (s.gb - 32) * 30 <= 500) ||
+        (q.o.group === 'm' && q.o.term === 24 && (s.gb - 32) * 24 <= 88)) &&
+      (!s.term || s.term === q.o.term),
+  );
+}
+
+const $ = (id) => document.getElementById(id),
+  pop = $('pop');
+const num = (n) => Math.round(n).toLocaleString('en-US'),
+  money = (n) => '$' + num(Math.abs(n));
+const signed = (n) => (n === 0 ? '相同' : (n < 0 ? '多付 ' : '省 ') + money(n));
+const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+const btn = (act, text, c = 'textbtn') => `<button type="button" class="${c}" data-go="${act}">${text}</button>`;
+const kv = (k, v) => `<div class="kv between"><span>${k}</span><b>${v}</b></div>`;
+const opts = (pairs, current) =>
+  Object.entries(pairs)
+    .map(([v, n]) => `<option value="${v}" ${String(current) === v ? 'selected' : ''}>${n}</option>`)
+    .join('');
+const refs = (keys) =>
+  `<div class="refs">${[...new Set(keys.split(' '))]
+    .filter((k) => sources[k])
+    .map((k) => `<a href="${sources[k][1]}" target="_blank" rel="noopener noreferrer">${sources[k][0]} ↗</a>`)
+    .join('')}</div>`;
+const arrows = icon('chev'),
+  spark = icon('spark');
+const marks = {
+  yt: '<rect x="1" y="6" width="30" height="20" rx="6" fill="#ff0024"/><path fill="white" d="M13 11v10l9-5Z"/>',
+  sp: '<circle cx="16" cy="16" r="15" fill="#1ed760"/><g fill="none" stroke="#111b18" stroke-linecap="round"><path stroke-width="2.8" d="M6.5 11q10-3 19 1.7"/><path stroke-width="2.4" d="M7.6 16q9-2.5 16 1.6"/><path stroke-width="2" d="M9 21q7-1.8 13 1.3"/></g>',
+  nf: '<rect x="1" y="1" width="30" height="30" rx="7" fill="#111"/><path d="M10 6h4v20l-4 .5Zm8 0h4v20.5l-4-.5Z" fill="#b40818"/><path d="m10 6 4 0 8 20.5-4-.5Z" fill="#ff0d23"/>',
+  fr: '<rect x="1" y="1" width="30" height="30" rx="8" fill="#ed1642"/><path d="M9 25V12q0-6 7-6h5v4h-4q-3 0-3 3v1h5v4h-5v7Z" fill="white"/><path fill="#ffdb51" d="m20 14 6 4-6 4z"/>',
+  ic: '<rect x="1" y="1" width="30" height="30" rx="8" fill="#ebf6ff"/><path fill="#2b98f9" d="M9 23a5 5 0 0 1-1-10 8 8 0 0 1 15.5 1A4.5 4.5 0 0 1 23 23z"/>',
+  go: '<path d="m9 11 7-6h3v9" stroke="#4285f4" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M19 13v6" stroke="#34a853" stroke-width="5"/><path d="M19 19v5" stroke="#fbbc04" stroke-width="5"/><path d="M19 24v5" stroke="#ea4335" stroke-width="5"/>',
+  coin: '<circle cx="16" cy="16" r="14" fill="#ffa614" stroke="#ffda5c" stroke-width="3"/><path fill="white" d="M11 8h12v4h-8v3h6v3h-6v6h-4Z"/>',
+};
+function logo(id) {
+  return marks[id]
+    ? `<svg class="serviceLogo ${id}" aria-hidden="true" viewBox="0 0 32 32">${marks[id]}</svg>`
+    : `<span class="serviceLogo letter ${id}">${id === 'kk' ? 'KK' : id === 'ai' ? 'AI' : '5G'}</span>`;
+}
+let variant = modeAtStart,
+  s = initial(),
+  active = false,
+  example = true,
+  selectedOffer = '',
+  focusGroup = '',
+  showCompare = false,
+  reply = '',
+  stack = [],
+  draft,
+  editSub,
+  task = null,
+  results = [],
+  toastTimer;
+const serviceIDs = () => Object.keys(s.subs);
+const short = (id) => services[id].short;
+const move = (id) => $(id)?.scrollIntoView({ block: 'start' });
+const termLabel = () => (s.term ? `${s.term} 個月` : '不限約期');
+const nameOf = (o) => `${o.network} ${o.fee} ${o.label}`;
+const usable = (q) => !q.why.length;
+const target = () => ranked(s).find((q) => q.o.id === selectedOffer && usable(q)) || best(s);
+const subText = () =>
+  serviceIDs()
+    .filter((id) => inUse(s.subs[id]))
+    .map(short)
+    .join('、') || '未選付費訂閱';
+const promoHint = () => (isRenew(s) ? '續約實際資格與剩餘約期須登入確認' : '假設符合網路門市指定活動並完成代收');
+const showTag = () => (example ? '範例試算' : '你的試算');
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => ($('toast').hidden = true), 3100);
+}
+function version(v) {
+  variant = v;
+  showCompare = false;
+  focusGroup = '';
+  selectedOffer = '';
+  reply = '';
+  render();
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+function serviceTick(id) {
+  const x = s.subs[id],
+    srv = services[id],
+    tag = x
+      ? x.status === 'free'
+        ? '不計費'
+        : money(x.before ?? x.cost)
+      : id === 'ai'
+        ? '自行填寫'
+        : money(srv.variants[0][1]);
+  return `<div class="serviceOpt ${x ? 'picked' : ''}"><button class="choose" data-go="toggle:${id}" aria-pressed="${!!x}">${logo(id)}<span>${srv.short}<small>${tag}${x && x.months ? ' · ' + x.months + '期' : ''}</small></span><i>${x ? '✓' : '+'}</i></button>${x ? btn('sub:' + id, '方案設定 ' + arrows, 'changeSub') : ''}</div>`;
+}
+function userSummary() {
+  return `<div class="persona between"><div><b>${people[s.who]}　${termLabel()}</b><small>現有月租 ${money(s.fee)}　·　${s.gb} GB／月${s.budget ? '　·　上限 ' + money(s.budget) : ''}</small></div>${btn('profile', icon('sliders') + ' 修改', 'linebtn row')}</div>`;
+}
+function settings() {
+  return `<div class="panel picker"><div class="between"><h2>我的使用條件</h2>${btn('reset', icon('reset') + ' 重設', 'row soft')}</div>${userSummary()}
+ <div class="between pickTitle"><h3>我的訂閱（可複選）</h3>${btn('more', '更多服務 ＋')}</div>
+ <div class="serviceGrid">${[...new Set(['yt', 'sp', 'nf', 'fr', ...serviceIDs()])].map(serviceTick).join('')}</div>
+ <div class="smallHelp">多選用來比較總支出。每個門號選一種資費好禮，折扣不相加。</div>
+ ${btn('wallet', logo('coin') + ' 遠傳幣與信用卡' + arrows, 'walletLink row')}</div>`;
+}
+function emptyState() {
+  const maybe = potentials(s)[0];
+  const desc =
+    s.who === 'old5'
+      ? '本頁 588 續約限 4G 用戶，599 公開禮為新辦／攜碼。666 可詢續約，指定影音禮仍需核對。保留原帳號不代表能延續原優惠。'
+      : s.who === 'old4'
+        ? '4G 續約頁有列 588 的部分 30 個月方案。請查該門號實際資格，剩餘舊約可能併入。'
+        : maybe
+          ? `固定流量不夠，但 ${maybe.o.fee} 的指定 ${maybe.o.term} 月方案若取得 ${maybe.o.group === 'y' ? 500 : 88} GB 一次性流量，穩定使用下可補 ${num((s.gb - 32) * maybe.o.term)} GB 缺口。仍需確認發放時間、尖峰用量與資格。`
+          : s.gb > 38
+            ? '本頁 5G 每月固定流量最高 38 GB。若能接受 4G 限速，可調整條件；也可查官網其他大流量方案。'
+            : '請檢查指定約期、預算及訂閱條件。12／24／30 個月可選的好禮不同。';
+  return `<div class="none"><span class="badgeAI">${spark} AI 提醒</span><h2>${isRenew(s) ? '先確認這支門號能續哪一案' : '目前沒有符合全部條件的方案'}</h2><p>${desc}</p><div class="actions">${btn('profile', '修改條件', 'purple')}${btn('migration', '查看訂閱轉移', 'linebtn')}</div>${refs(isRenew(s) ? 'renew youth senior vip' : 'plans youth four')}</div>`;
+}
+function advice(q) {
+  const { o, delta, save, used } = q;
+  const base =
+    delta === save && save > 0
+      ? ''
+      : delta > 0
+        ? `比維持現況，${o.term} 個月少付 ${money(delta)}。`
+        : delta < 0
+          ? `比維持現況反而多 ${money(delta)}，建議先保留原方案。`
+          : '與維持現況支出相同，先確認綁約的必要性。';
+  const reason =
+    save <= 0
+      ? '目前沒有可直接省下的訂閱費。'
+      : o.kind === 'pool'
+        ? `商店折抵金上限 ${money(o.limit)}，用完即止。`
+        : o.kind === 'bill'
+          ? `指定代收共用每期 $150，${used.length > 1 ? '依出帳順序扣抵。' : '需確認轉付已生效。'}`
+          : o.kind === 'sp'
+            ? '限 Spotify 個人版，請從 Spotify 選代收。'
+            : o.kind === 'fr'
+              ? '須同簽影音約，期滿續收 $199／月。'
+              : 'Netflix 更改付款方式後每期最高折 $290。';
+  const extra =
+    o.kind === 'bill' && used.length === 1 && used[0] === 'yt'
+      ? '原帳號可保留，先確認扣款平台。'
+      : o.kind === 'sp' && s.subs.sp?.v === 1
+        ? ' 先停 Google Play 續訂並等到期。'
+        : '';
+  return base + reason + extra;
+}
+function alternative(q) {
+  if (!s.term || isRenew(s)) return '';
+  const alt = best({ ...s, term: 0 });
+  if (!alt || alt.avg >= q.avg || alt.o.term === q.o.term) return '';
+  return btn(
+    'explore:' + alt.o.id,
+    `另看 ${alt.o.fee}／${alt.o.term} 個月・月均 ${money(alt.avg)} ${arrows}`,
+    'otherOffer row',
+  );
+}
+function storeLink(q) {
+  const {o,used}=q;
+  const key=isRenew(s)?'renew':o.ref.split(' ')[0];
+  const label=isRenew(s)?'到遠傳查續約資格':`到遠傳看 ${o.fee} ${o.label}`;
+  const other=serviceIDs().filter(id=>inUse(s.subs[id])&&!used.includes(id));
+  const multi=other.length+used.length>1;
+  const included=used.length?`${used.map(short).join('、')}${o.kind==='bill'?' 共用每期 $150 上限，依出帳順序折抵':o.kind==='pool'?' 共用整約折抵金':' 適用此好禮'}。`:'';
+  const extra=other.length?`${other.map(short).join('、')} 另付，未計入此優惠。`:'';
+  const link=(k,t)=>`<a href="${sources[k][1]}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`;
+  const yt=key!=='bill'&&!isRenew(s)&&inUse(s.subs.yt)?link('bill','另看 YouTube 599 金好用'):'';
+  return `<div class="realPlan">${multi?`<p><b>多選試算・好禮擇一</b>　${included}${extra}</p>`:''}<div>${link(key,label)}${yt}</div></div>`;
+}
+function resultBox(q, compact = false) {
+  if (!q) return `<div class="panel recommend">${emptyState()}</div>`;
+  const { o, save, solo, total, used } = q,
+    level = q.delta < 0 ? '先別急著換約' : selectedOffer ? '指定組合' : save > 0 ? 'AI 推薦組合' : 'AI 費用比較';
+  const avg = save / o.term,
+    mainLogo = used[0] || o.brand;
+  return `<section class="recommend panel ${compact ? 'compact' : ''}" aria-label="試算結果">
+ <div class="resultTop"><div class="row"><span class="badgeAI">${spark} ${level}</span><small>${showTag()}</small></div>
+ <h2>${nameOf(o)}</h2><p>${o.term} 個月　·　${o.gb === Infinity ? '4G 吃到飽' : o.gb + ' GB／月'}${used.length ? '　·　' + used.map(short).join('、') : ''}</p>
+ <div class="artBrand"><div class="disk"></div><div class="bigLogo">${logo(mainLogo)}</div><i>✦</i><b>✦</b></div></div>
+ <div class="costPair"><div><small>同資費＋自行訂閱</small><b>${money(solo / o.term)}<em>／月</em></b></div>${icon('arr')}<div><small>搭配遠傳優惠</small><b>${money(total / o.term)}<em>／月</em></b></div></div>
+ <div class="saveLine between"><strong>月均${avg === 0 ? '差額 ' : avg < 0 ? '多付 ' : '省 '}<b>${money(avg)}</b></strong><span>${o.term} 個月${save < 0 ? '多付' : '共省'} ${money(save)}</span></div>
+ <div><p class="reason">${icon('bulb')}<span>${advice(q)}${isRenew(s) ? ' 續約待核。' : ''}${o.group === 'n' && s.gb > 30 ? ' 8GB 加碼需另確認。' : ''}</span></p>${alternative(q)}</div>
+ ${storeLink(q)}<div class="actions">${btn('detail:' + o.id, '費用與轉移方式 ' + icon('arr'), 'purple')}${btn('compare', icon('compareIcon') + ' 比較組合', 'linebtn row')}</div></section>`;
+}
+function askBox() {
+  return `<div class="askArea"><form id="ask" class="question row">${spark}<input id="query" placeholder="例如：月租 599，有訂 YouTube" aria-label="輸入資費或訂閱問題" maxlength="160" required><button aria-label="送出問題" class="purple">${icon('arr')}</button></form>
+ <div class="prompts">${['訂閱能沿用嗎？', '只訂半年呢？', '遠傳幣怎麼用？'].map((t, i) => btn('prompt:' + i, t)).join('')}</div>
+ ${reply ? `<div class="answerBox" role="status">${btn('dismiss', icon('x'), 'close')}<b>${spark} AI 回答</b><p>${reply}</p></div>` : ''}</div>`;
+}
+function aHero() {
+  return `<div class="sub"><div class="wrap row"><a class="on" href="#catalog">5G 資費</a>${btn('four', '4G 資費')}${btn('renew', '續約優惠')}${btn('library', '影音與訂閱')}${btn('wallet', '遠傳幣折抵')}</div></div>
+ <div class="hero">${art.wave}<div class="wrap banner"><div><div class="crumb row">首頁 ${arrows} 資費方案 ${arrows} 5G 資費</div><h1>遠傳 <span class="red">5G</span> 資費方案</h1><p>月付 <b>$588</b> 起，影音訂閱一起搭</p></div>${art.sim}<span class="floatBrand fb1">${logo('yt')}</span><span class="floatBrand fb2">${logo('sp')}</span><span class="floatBrand fb3">${logo('nf')}</span></div></div>`;
+}
+function inlineSummary() {
+  const q = target();
+  if (!q) return emptyState() + btn('reset', '重設範例');
+  const { o, save, avg, solo } = q;
+  return `<div class="inlineRec"><div class="between"><small>${showTag()} · ${people[s.who]} · ${o.term} 個月 · ${subText()}</small>${btn('profile', '調整條件')}</div>
+ <div class="inlineAmount"><div><h3>${nameOf(o)} ${q.delta < 0 ? '· 建議先保留原約' : ''}</h3><p>自行訂閱月均 ${money(solo / o.term)} ${icon('arr')} 搭配後月均 <b>${money(avg)}</b></p></div>
+ <div class="dealSave">整約${save < 0 ? '多付' : '省'} <b>${money(save)}</b></div>${btn('detail:' + o.id, '費用與轉移方式 ' + arrows, 'purple')}</div>
+ <small>${advice(q)}</small>${storeLink(q)}${alternative(q)}<div class="inlineTools">${btn('more', '管理訂閱')}${btn('migration', '原帳號怎麼轉？')}${btn('wallet', '遠傳幣與刷卡')}${btn('reset', '重設')}</div></div>`;
+}
+function storefront() {
+  const cards = Object.entries(planTypes)
+    .filter(([k]) => k !== 'f' || s.four)
+    .map(([g, p]) => {
+      const matches = ranked(s).filter((q) => q.o.group === g),
+        fit = matches.find(usable),
+        top = active && fit && fit.o.id === best(s)?.o.id && fit.delta > 0;
+      const fallback = matches.find((q) => q.o.term === s.term) || matches[0];
+      const highlights = { y: '12 或 30 個月', m: '12、24 或 30 個月', n: '30 個月', f: '24 個月' };
+      const perks = {
+        y: '代收金、影音等好禮擇一',
+        m: '指定訂閱每月最高折 $150',
+        n: 'Netflix 每月最高折 $290',
+        f: '自訂服務分開付費',
+      };
+      const artKey = g === 'f' ? '588' : p.fee;
+      return `<article class="plan ${top ? 'chosen' : g === 'm' && !active ? 'featured' : ''}" id="card${g}" style="--glow:${g === 'n' ? '#ebe4ff' : g === 'm' ? '#ffe9df' : '#ffe6ed'}"><svg class="planArt" viewBox="0 0 116 102" aria-hidden="true"><use href="#art${artKey}"/></svg>
+   <h3>${p.name}${top ? '<span class="tagSmall">AI 推薦</span>' : g === 'm' && !active ? '<span class="tagSmall">主推</span>' : ''}</h3><div class="price"><strong><span>$</span>${p.fee}</strong> / 月</div>
+   <ul class="benefits"><li>${icon('signal')} ${g === 'f' ? '4G 21 Mbps 吃到飽' : '每月高速流量 <b>' + p.gb + ' GB</b>'}</li><li>${icon('calendar')} ${highlights[g]}</li><li>${icon('gift')} ${perks[g]}</li></ul>
+   ${active ? `<div class="whyCard ${fit ? '' : 'low'}">${fit ? `<b>${fit.o.label} · 月均 ${money(fit.avg)}</b><br>比同資費自行訂閱，整約${signed(fit.save)}` : matches.some((q) => q.o.term === s.term) || !s.term ? fallback.why.join('、') : '此月租沒有 ' + s.term + ' 個月組合'}</div>` : btn('fit:' + g, spark + ' 我的訂閱能省多少？ ' + arrows, 'nudge row')}
+   <div class="actions">${btn('plan:' + g, '方案詳情', 'btn outline')}${btn('gifts:' + g, '選擇優惠', 'btn')}</div></article>`;
+    })
+    .join('');
+  return `${aHero()}<div class="wrap"><section id="catalog"><div class="between listHeading"><h2>單門號方案<small>${active ? people[s.who] + '・' + termLabel() : '新申辦／攜碼／續約'}</small></h2>${btn('compare', icon('compareIcon') + ' 比較方案', 'compareToggle row')}</div>
+  <div class="assistant" id="assistant"><div class="assistBar">${art.bot}<div class="assistTitle"><b>AI</b> 訂閱省錢試算<small>原本就有訂？算算搭資費省多少</small></div><div class="quickPicks">${['yt', 'sp', 'nf'].map((id) => btn('quick:' + id, logo(id) + short(id), 'brandPill ' + (active && s.subs[id] ? 'on' : ''))).join('')}${btn('start', active ? '收合試算' : '開始試算 ' + icon('arr'), 'purple')}</div></div>
+  ${active ? `<div class="inlineFrame">${inlineSummary()}</div>${askBox()}` : ''}</div>
+  <div class="plans ${s.four ? 'extra' : ''}">${cards}</div></section>${bottom()}</div>`;
+}
+function advisor() {
+  return `<div class="sky" aria-hidden="true"><svg viewBox="0 0 1440 415" preserveAspectRatio="none"><defs><linearGradient id="streak"><stop stop-color="#9573ff"/><stop offset=".32" stop-color="#dbcbff" stop-opacity="0"/><stop offset=".68" stop-color="#bfd8ff" stop-opacity="0"/><stop offset="1" stop-color="#759aff"/></linearGradient></defs><g id="waves" fill="none" stroke="url(#streak)"></g></svg></div>
+ <div class="wrap"><section class="welcome"><div class="brandOrbit leftOne">${logo('sp')}</div><div class="brandOrbit leftTwo">${logo('nf')}</div><div class="brandOrbit rightOne">${logo('yt')}</div><div class="brandOrbit rightTwo">${logo('ic')}</div>
+ <div class="greeting">${art.bot}<div><h1><span>AI</span> 訂閱省錢顧問</h1><p>電信費和訂閱費，一起算更清楚</p></div></div>${askBox()}</section>
+ <div class="mobileEdit"><span>${people[s.who]} · ${termLabel()} · ${s.gb} GB</span>${btn('profile', '調整條件 ' + arrows, 'row textbtn')}</div><div class="advisorGrid" id="advisorGrid">${settings()}<div id="result">${resultBox(target())}</div></div>
+ ${bottom()}</div>`;
+}
+function bottom() {
+  return `<p class="caption row">${icon('shield')}<span>2026/12/21 公開優惠試算・${promoHint()}。${btn('sources', '查看依據')}</span></p>
+ <section class="utility">${[
+   ['migration', 'arr', '訂閱怎麼轉？', '原帳號與付款方式'],
+   ['wallet', 'gift', '遠傳幣與刷卡', '試算單期實付金額'],
+   ['library', 'bars', '訂閱優惠總覽', '查服務、活動與限制'],
+ ]
+   .map(([key, i, t, desc]) => btn(key, icon(i) + `<span>${t}<small>${desc}</small></span>` + arrows, 'panel row'))
+   .join('')}</section>
+ <section class="allDeals" id="allDeals" ${showCompare ? '' : 'hidden'}>${showCompare ? comparison() : ''}</section>
+ <section class="section" id="faq"><h2>常見問題</h2><div class="panel faq"><details><summary>我已經有訂閱，要先取消嗎？</summary><p>先看誰在收費。YouTube 商店扣款及 Netflix 可依官方步驟更新支付；Spotify 若原本走 Google Play，改用指定音樂禮須先停續訂、等到期再從 Spotify 開通。friDay 既有合約要先確認，避免重複扣款。${btn('migration', '查看我的步驟')}</p></details><details><summary>為什麼換約後省下的錢與訂閱折抵不同？</summary><p>「同資費」比較相同電信月租下的訂閱方式。「維持現況」則使用你原有的月租和付費訂閱。更換資費、改付款價格或新增訂閱都會改變最後支出。${btn('sources', '計算方法')}</p></details><details><summary>我可以直接續用攜碼優惠嗎？</summary><p>舊訂閱與續約資格分開判斷。5G 老客戶沒有套用新辦價；若舊約還有 2 個月，續 24 個月可能要承諾 26 個月。${refs('renew')}</p></details></div></section>`;
+}
+function comparison() {
+  const all = ranked(s),
+    choices = all.filter(usable);
+  const rows = all
+    .map(
+      (q) =>
+        `<tr class="${q === choices[0] ? 'leader' : ''}"><td><b>${nameOf(q.o)}</b><small>${q.o.term} 個月</small></td>${usable(q) ? `<td>${money(q.solo / q.o.term)}</td><td><b>${money(q.avg)}</b></td><td>${signed(q.save)}</td>` : `<td colspan="3" class="blocked">${q.why.join('、')}</td>`}<td>${btn('detail:' + q.o.id, '明細')}</td></tr>`,
+    )
+    .join('');
+  return `<div class="between"><h2>組合費用比較</h2>${btn('dismissCompare', '收合')}</div><div class="compareCriteria">${people[s.who]} · ${s.gb} GB · ${subText()} ${btn('profile', '修改條件')}</div><div class="termTabs">${[12, 24, 30, 0].map((n) => btn('term:' + n, n ? n + ' 個月' : '不限約期', s.term === n ? 'on' : '')).join('')}</div>
+ <div class="panel tableWrap"><table><thead><tr><th>方案／約期</th><th>自訂月均</th><th>搭售月均</th><th>整約差額</th><th>費用</th></tr></thead><tbody>${rows}</tbody></table></div><p class="caption">月均含所選訂閱。各自以同方案、同期間自行訂閱為基準，跨約期按月均排序。整約差額只適合比較同約期；未把點數當成現金。續約候選均須登入確認。</p>`;
+}
+function render() {
+  document.body.className = variant;
+  document.title = variant === 'A' ? '遠傳 5G 資費與訂閱方案' : '遠傳 AI 訂閱省錢顧問';
+  document
+    .querySelectorAll('.switch button')
+    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === 'mode:' + variant)));
+  $('nav').innerHTML =
+    `<a class="active" href="#top">${variant === 'A' ? '資費方案' : 'AI 訂閱顧問'}</a>${btn('library', '訂閱優惠')}${btn('wallet', '遠傳幣')}${btn('guide', '體驗測試')}`;
+  $('userText').textContent = example ? '我的條件' : people[s.who];
+  $('page').innerHTML = variant === 'A' ? storefront() : advisor();
+  $('waves').innerHTML = Array.from(
+    { length: 46 },
+    (_, i) =>
+      `<path opacity="${variant === 'A' ? '.63' : '.26'}" stroke-width="1" d="${variant === 'A' ? `M445 ${245 - i * 0.9}C775 ${165 + i * 3} 1010 ${260 - i * 2.4} 1480 ${-32 + i * 4.5}` : `M-20 ${63 + i * 3.7} C250 ${385 - i * 3} 420 205 720 245 S1170 ${50 + i * 6} 1460 ${230 - i * 4.6}`}"/>`,
+  ).join('');
+}
+function modal(title, html, wide = false) {
+  pop.classList.toggle('wide', wide);
+  $('back').hidden = stack.length <= 1;
+  $('popTitle').textContent = title;
+  $('body').innerHTML = html;
+  if (!pop.open) pop.showModal();
+  pop.scrollTop = 0;
+  pop.querySelector('[data-go="close"]').focus({ preventScroll: true });
+}
+function visit(kind, id, replace = false) {
+  if (!replace) stack.push([kind, id]);
+  const handlers = {
+    profile,
+    more,
+    sub: editSubscription,
+    plan: planInfo,
+    gifts,
+    detail,
+    migration,
+    wallet,
+    library: catalog,
+    sources: method,
+    order,
+    guide,
+    done,
+    renew: renewal,
+  };
+  handlers[kind](id);
+}
+function close() {
+  pop.close();
+  stack = [];
+}
+function back() {
+  stack.pop();
+  if (stack.length) visit(...stack.at(-1), true);
+  else close();
+}
+pop.addEventListener('cancel', () => {
+  stack = [];
+});
+pop.addEventListener('click', (e) => {
+  if (e.target !== pop) return;
+  const r = pop.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+});
+function field(key, name, v, max, unit, step = 1) {
+  return `<label>${name}<div class="field"><input id="${key}" type="number" min="0" max="${max}" required step="${step}" value="${v}" inputmode="${step === 1 ? 'numeric' : 'decimal'}"><span>${unit}</span></div></label>`;
+}
+function select(key, name, pairs, v) {
+  return `<label>${name}<div class="field"><select id="${key}">${opts(pairs, v)}</select></div></label>`;
+}
+const check = (key, label, v) =>
+  `<label class="check"><input type="checkbox" id="${key}" ${v ? 'checked' : ''}>${label}</label>`;
+function profile() {
+  modal(
+    '我的使用條件',
+    `<p class="muted">${showTag()}・不需提供手機號碼。兩版會共用這組設定。</p><form id="profileForm"><div class="formGrid">
+ ${select('who', '門號身分', people, s.who)}${select('term', '比較約期', { 12: '12 個月', 24: '24 個月', 30: '30 個月', 0: '不限約期' }, s.term)}
+ ${field('fee', '目前純月租', s.fee, 99999, '元')}${field('gb', '每月用量', s.gb, 999, 'GB', 0.1)}${field('budget', '新月租上限（0 不限）', s.budget, 99999, '元')}${field('remaining', '續約時舊約剩餘', s.remaining, 60, '月')}</div>
+ ${check('four', '也比較 4G 499（上限 21 Mbps）', s.four)}${check('vip', '我是 VIP／璀璨 VIP，想看影音券', s.vip)}
+ <div class="box small">續約僅列官網明示的候選，資格仍須查詢。若選「不限約期」會按各方案月均支出排序。${btn('demo', '帶入示範帳戶：5G 續約、最高 21.4 GB')}</div>
+ <button class="btn">套用條件並重算</button></form>`,
+  );
+  $('profileForm').onsubmit = (e) => {
+    e.preventDefault();
+    Object.assign(s, { who: $('who').value, four: $('four').checked, vip: $('vip').checked });
+    for (const k of ['term', 'fee', 'gb', 'budget', 'remaining']) s[k] = +$(k).value;
+    changed();
+  };
+}
+function more() {
+  modal(
+    '選擇要比較的訂閱',
+    `<p class="muted">選擇本人正在付費或準備購買的服務，可複選。</p><div class="serviceGrid">${Object.keys(services).map(serviceTick).join('')}</div><p class="smallHelp">${btn('library', '找不到？看完整訂閱優惠清單')}</p>${btn('recalc', '回到試算', 'btn')}`,
+  );
+}
+function editSubscription(id) {
+  const srv = services[id],
+    x = s.subs[id] || entry(id);
+  editSub = id;
+  modal(
+    srv.name,
+    `<form id="subForm">${select('state', '目前狀態', statusText, x.status)}${select(
+      'edition',
+      '訂閱版本／付款來源',
+      srv.variants.map(([n, p]) => n + (p ? ' · ' + money(p) : '')),
+      x.v,
+    )}
+  <div class="formGrid">${field('before', '自行訂閱月費', x.before ?? x.cost, 99999, '元')}${field('cost', '改代收後牌價', x.cost, 99999, '元')}${select('months', '預計還會訂多久', { 0: '全約期', 1: '1 個月', 3: '3 個月', 6: '6 個月', 12: '12 個月', 18: '18 個月', 24: '24 個月' }, x.months)}${select('delay', '前幾期仍維持舊扣款', { 0: '立即轉付', 1: '1 期', 2: '2 期', 3: '3 期', 6: '6 期', 12: '12 期' }, x.delay)}</div>
+  <div class="box small">${srv.help}<br>自訂金額依個人帳單，變更版別會帶入對應牌價。預付年約或試用期請先核對，不要重複訂閱。</div>${refs(srv.refs)}<button class="btn">套用訂閱設定</button>${s.subs[id] ? btn('remove:' + id, '移除此項', 'link') : ''}</form>`,
+  );
+  $('edition').onchange = () => {
+    $('before').value = $('cost').value = srv.variants[+$('edition').value][1];
+  };
+  $('subForm').onsubmit = (e) => {
+    e.preventDefault();
+    const status = $('state').value;
+    if (status !== 'free' && (+$('cost').value === 0 || +$('before').value === 0)) {
+      toastIn('請填月費，或改選「免費／別人付款」。');
+      return;
+    }
+    s.subs[id] = {
+      v: +$('edition').value,
+      status,
+      before: +$('before').value,
+      cost: +$('cost').value,
+      delay: +$('delay').value,
+      months: +$('months').value,
+    };
+    changed();
+  };
+}
+function toastIn(t) {
+  if (!$('warn')) $('body').insertAdjacentHTML('afterbegin', '<p id="warn" role="alert" class="danger"></p>');
+  $('warn').textContent = t;
+  pop.scrollTop = 0;
+}
+function planInfo(g) {
+  const p = planTypes[g];
+  modal(
+    `${p.network} ${p.fee}｜${p.name}`,
+    `<p>${p.desc}</p><div class="box">${Object.entries(
+      Object.groupBy(
+        offers.filter((o) => o.group === g),
+        (o) => o.term,
+      ),
+    )
+      .map(([t, a]) => kv(t + ' 個月', money(t * p.fee) + ' · ' + a.length + ' 種比較'))
+      .join(
+        '',
+      )}</div><small>上列為純月租合計。公開好禮依約期擇一；未列入計算的其他禮請查官方賣場。</small>${refs(p.ref)}${btn('gifts:' + g, '選擇優惠', 'btn')}${btn('fit:' + g, '依訂閱試算', 'link')}`,
+  );
+}
+function giftPanel(q) {
+  if (!q || q.o.group !== 'm' || q.o.term !== 24 || isRenew(s) || !usable(q)) return '';
+  const pick = ranked(s).find(
+    (c) => c.o.group === 'm' && c.o.term === 24 && c.o.kind !== 'coin' && usable(c) && c.save > 0,
+  );
+  if (!pick) return '';
+  const value = Math.round((3400 * s.spendRate) / 100);
+  return `<div class="choiceHint"><b>${icon('gift')} 訂閱折抵與遠傳幣，怎麼選？</b>
+ <div class="between"><label for="rate">估計到期前能用掉多少幣？</label><strong id="rateLabel">${s.spendRate}%</strong></div><input id="rate" type="range" min="0" max="100" value="${s.spendRate}" aria-label="預估遠傳幣使用率">
+ ${kv(pick.o.label + '・整約省', money(pick.save))}<div class="kv between"><span>月月購 3,400 幣・估計用掉</span><b id="coinUse">${num(value)} 枚</b></div>
+ <p id="tipText" aria-live="polite">${giftText(pick.save, value)}</p><small>24 個月擇一。首筆 1,000 加每月 100，按 1 枚用在原有消費抵 $1 做情境比較。分期發放、有效期及兌換上限會影響使用；不計未確認的加碼，不扣進現金總額。</small>${refs('shop cc')}</div>`;
+}
+function giftText(save, value) {
+  return value === save
+    ? '兩者估計價值相同，訂閱折抵較直接。'
+    : value > save
+      ? '若能用在原本會買的東西，月月購的估計價值較高。'
+      : '依這個使用率，訂閱折抵較有利。';
+}
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'rate') return;
+  s.spendRate = +e.target.value;
+  const value = 34 * s.spendRate;
+  const pick = ranked(s).find(
+    (c) => c.o.group === 'm' && c.o.term === 24 && c.o.kind !== 'coin' && usable(c) && c.save > 0,
+  );
+  $('rateLabel').textContent = s.spendRate + '%';
+  $('coinUse').textContent = num(value) + ' 枚';
+  $('tipText').textContent = giftText(pick.save, value);
+});
+function gifts(g) {
+  const list = ranked({ ...s, term: 0 }).filter((q) => q.o.group === g);
+  modal(
+    '選擇優惠｜' + planTypes[g].fee,
+    `<p class="muted small">${people[s.who]} · ${subText()}。本頁列此月租各約期選項，點入可確認限制。</p><div class="aiInline">${spark} ${g === 'm' ? '同月租的四種好禮擇一。點數與現金折抵分開比較。' : planTypes[g].desc}</div>` +
+      list
+        .map((q) =>
+          btn(
+            'detail:' + q.o.id,
+            `${logo(q.o.brand)}<span><b>${q.o.label} · ${q.o.term} 個月</b><small>${q.o.detail}</small><em>${!usable(q) ? q.why.join('、') : q.o.term !== s.term && s.term ? '與指定約期不同，查看條件' : '整約比自行訂閱' + signed(q.save)}</em></span>${arrows}`,
+            'offerRow',
+          ),
+        )
+        .join('') +
+      btn('profile', '修改約期與身分', 'link'),
+  );
+}
+function detail(id) {
+  const q = quote(s, findOffer(id)),
+    { o, why, rows, save, solo, total, credit, delta, used } = q,
+    t = o.term;
+  const onlyTerm = why.length === 1 && why[0].startsWith('此組合綁');
+  const table = rows
+    .map(
+      (r, i) =>
+        `<tr><td>${i + 1}</td><td>${money(r.solo)}</td><td>${money(r.discount)}</td><td>${money(r.phone)}</td><td>${money(r.outside)}</td><td>${money(r.total)}</td></tr>`,
+    )
+    .join('');
+  const blocked = why.length > 0;
+  const numbers = `<div class="compareNumbers"><div>自行訂閱<b>${money(solo)}</b></div><div>搭配優惠<b>${money(total)}</b></div><div>整約${save < 0 ? '多付' : '省'}<b>${money(save)}</b></div></div>
+ ${kv('電信月租 × ' + t + ' 個月', money(o.fee * t))}${kv('原訂閱／預計購買合計', money(solo - o.fee * t))}${credit !== save ? kv('轉付後訂閱價差', (credit > save ? '+' : '−') + money(credit - save)) : ''}${kv('符合的訂閱折抵', '−' + money(credit))}
+ ${kv('維持現況 ' + t + ' 個月', money(q.now))}${kv('與現況比較', signed(delta))}
+ <details class="ledger"><summary>逐期查看：電信帳單和另外付的錢</summary><div><table><thead><tr><th>期</th><th>自訂合計</th><th>折抵</th><th>電信帳單</th><th>另付</th><th>搭後合計</th></tr></thead><tbody>${table}</tbody></table></div></details>`;
+  modal(
+    `${o.network} ${o.fee} · ${o.label}`,
+    `<p>${people[s.who]} · ${t} 個月 · ${subText()}</p><p class="muted">${o.detail}</p>
+ ${blocked ? `<div class="box rose"><b>目前未列入推薦</b><br>${why.join('；')}。${btn('profile', '修改條件')}</div>` : numbers}
+ <div class="aiInline"><b class="row">${spark} ${blocked ? '適用條件' : '為什麼這樣算？'}</b>${blocked ? o.desc : advice(q)}${used.length && !blocked ? `<br>計入指定付款：${used.map(short).join('、')}。` : ''}${isRenew(s) ? `<br>若剩餘 ${s.remaining} 個月併入，可能實綁 ${s.remaining + t} 個月；以上不計未確認的併約費用。` : ''}${o.group === 'n' ? '<br>商品卡列 38GB，8GB 加碼適用性請於申辦時確認。' : ''}${btn('migration', '已有訂閱怎麼轉？ ' + arrows, 'link')}</div>
+ ${blocked?'':storeLink(q)}${giftPanel(q)}<small>未計點數、名額、預繳、違約、裝置及首末期比例。優惠期數依權益歸屬，實際入帳可能延後。約滿價格以當時牌價為準。</small>${refs(o.ref + ' ' + planTypes[o.group].ref + (isRenew(s) ? ' renew' : ''))}
+  ${blocked ? (onlyTerm ? btn('applyTerm:' + id, '改用 ' + t + ' 個月比較', 'btn') : isRenew(s) ? btn('renew', '查看續約資格', 'btn') : btn('more', '調整訂閱', 'btn')) : `${btn('order:' + id, '確認這個組合 ' + icon('arr'), 'btn')}${btn('wallet:' + id, '再試算遠傳幣與刷卡', 'link')}`}`,
+    true,
+  );
+}
+function migration() {
+  const first = [...new Set([...serviceIDs(), ...Object.keys(services)])];
+  modal(
+    '已有訂閱，怎麼轉？',
+    `<div class="box"><b>${people[s.who]} · 先核門號，再核原付款人</b><br>${isRenew(s) ? '舊訂閱可以續用，不保證舊優惠延續。5G 轉 588 公開方案不適用，4G 續約僅列候選。' : '確認新辦或攜碼通過並成功啟用，才變更原帳號付款方式。避免提早停用或重複訂購。'}</div><p>先查收據、原訂到期日、年約及付款平台。不要刪帳號；帳單代收不等於自動轉移舊約、歌單或付款。完成後檢查下一張帳單。</p>` +
+      first
+        .map(
+          (id, i) =>
+            `<details class="migration" ${i === 0 ? 'open' : ''}><summary>${logo(id)}${services[id].name}</summary><p>${services[id].help}</p>${refs(services[id].refs)}${btn('sub:' + id, '設定我的付款方式', 'link')}</details>`,
+        )
+        .join('') +
+      refs('renew pay'),
+  );
+}
+function wallet(id) {
+  const q = id ? quote(s, findOffer(id)) : target(),
+    base = q ? q.rows[0].phone : s.fee;
+  modal(
+    '遠傳幣與信用卡',
+    `<p class="muted small">${q ? `${nameOf(q.o)}・第一個完整月預估帳單，另付 ${money(q.rows[0].outside)} 不計入` : '暫以現有電信月租為基準'}。可改成帳單實際可回饋金額。</p>
+ <form id="payForm"><div class="formGrid">${field('cashBase', '合格帳單淨額', base, 99999, '元')}${field('balance', '可用遠傳幣', s.coins, 999999, '枚')}</div>
+ ${select('card', '本期自動扣繳資格', ['不計刷卡回饋', 'friDay 聯名卡・基本 0.5%', '已完成台新扣繳任務・最高 2.5%', '符合指定新戶加碼・最高 10%'], s.card)}
+ ${select('redeem', '本期折抵券（30 元一級）', { 0: '不使用', 30: '$30', 60: '$60', 90: '$90', 120: '$120', 150: '$150' }, s.coupon)}
+ <div id="payInfo" class="box" aria-live="polite"></div>${check('vipFlag', '我是 VIP／璀璨 VIP，查看 1 幣影音三選一', s.vip)}<div id="vipText"></div>
+ <details><summary>聯名卡、折抵券與效期限制</summary><p>僅試算本人合格遠傳帳單，假設可先兌券再扣款，已綁定心生活、當月額度未使用。每月最高兌換 $150，券不可取消或找零。不同公告有不同券期限，請看本人 App。已用遠傳幣不當成新省下的錢。</p><p>一般權益至 2027/7/31：基本 0.5%，台新帳戶代扣卡費加 2%（上限 300 幣）。2026/10/15–12/31 申辦、2027/1/13 前核卡並符合指定新戶任務才再加 7.5%（上限 200 幣，依結帳期認定）。分項四捨五入。不與其他卡別或整約重複計。其他銀行請查發卡行。</p></details>
+ ${refs('circle coupon cc card vip')}<button class="btn">儲存試算設定</button></form>`,
+  );
+  function paint() {
+    const temp = { ...s, coins: +$('balance').value, card: +$('card').value, coupon: +$('redeem').value },
+      phone = +$('cashBase').value;
+    if (!$('payForm').checkValidity()) return;
+    const { max, redeem, cash, reward } = payment(temp, { phone });
+    $('payInfo').innerHTML =
+      kv('使用既有遠傳幣', money(redeem)) +
+      kv('本期電信帳單實付', money(cash)) +
+      kv('預估另得回饋', reward + ' 枚') +
+      `<small>${redeem < temp.coupon ? '可用額度不足，已改按 ' + money(max) + ' 折抵。' : ''}折抵部分不回饋。只算本期，未扣進合約省額。</small>`;
+    $('vipText').innerHTML = $('vipFlag').checked
+      ? `<div class="aiInline">${temp.coins - redeem < 1 ? '目前折抵後不足 1 幣，須先保留 1 幣。' : ''}2026/12/31 前限量三選一：YouTube 個人／家庭最高 $130 × 6、Netflix 最高 $145 × 6、friDay 指定官網月租首六期 5 折。第 7 期恢復原價。須領券當月符合條件；不預設可與方案疊加。</div>`
+      : '';
+  }
+  $('payForm').oninput = paint;
+  paint();
+  $('payForm').onsubmit = (e) => {
+    e.preventDefault();
+    s.coins = +$('balance').value;
+    s.card = +$('card').value;
+    s.coupon = payment({ ...s, coupon: +$('redeem').value }, { phone: +$('cashBase').value }).redeem;
+    s.vip = $('vipFlag').checked;
+    close();
+    toast('已記住幣額、折抵與卡別；沒有實際扣款。');
+  };
+}
+function method() {
+  modal(
+    '資料來源與計算方式',
+    `<p>${asOf} · 公開網站快照，金額為新臺幣。實際報價、名額、綁約與提前解約費以本人帳戶為準。</p><div class="box">同資費自行訂閱＝電信月租＋同一批服務的自訂價格。搭售＝相同月租＋轉付後訂閱費－當期可用折抵。維持現況＝原租＋原本自己付的訂閱，不含打算新增的項目。</div><p>逐期計算後才取月均，顯示四捨五入。限本人付費、符合指定付款且未超過設定期數；延後轉付的月份不補貼。未計手機、原約解約金、預繳及其他未確認費用。約期不同只按各自月均排列。以每月固定流量篩選，贈送流量不算固定額度。</p><p>此頁以本機規則模擬 AI，不讀取帳戶、不連線模型或銀行。試算值可改，不會觸發申請或變更扣款。切換 A/B 保留設定；重新整理清除。</p>${refs('plans four youth yg senior renew vip app circle cc coupon card campaign')}${btn('library', '查看完整訂閱清單', 'btn')}`,
+  );
+}
+function catalog() {
+  modal(
+    '訂閱與優惠查詢',
+    `<p class="small muted">${asOf} 官方公開資料・共 ${library.length} 項服務或活動。涵蓋訂閱趣四類與相關方案；登入限定及未公開內容須另查。</p><div class="row libraryFilter"><div class="field"><input id="search" placeholder="搜尋服務或優惠" aria-label="搜尋服務或優惠"></div><select id="category" aria-label="分類">${['全部', ...Object.keys(directory)].map((n) => `<option>${n}</option>`).join('')}</select></div><div id="list"></div>${refs('ott en tools life read promos')}`,
+    true,
+  );
+  const filter = () => {
+    const q = $('search').value.trim().toLowerCase(),
+      g = $('category').value;
+    $('list').innerHTML =
+      library
+        .filter(
+          (x) => (g === '全部' || x.group === g) && [x.name, x.price, x.note].join('').toLowerCase().includes(q),
+        )
+        .map((x) => {
+          const id = Object.keys(services).find((k) => x.name.includes(short(k)));
+          return `<article class="libItem"><h3>${x.name}</h3><b>${x.price}</b><p>${x.note}</p>${refs(x.refs)}${id ? btn('sub:' + id, '設定比較 ' + arrows, 'textbtn row') : ''}</article>`;
+        })
+        .join('') || '<p>目前查不到這項服務，請看訂閱趣或提供正式賬單確認。</p>';
+  };
+  $('search').oninput = filter;
+  $('category').onchange = filter;
+  filter();
+}
+function renewal() {
+  modal(
+    '門號續約與資格',
+    `<p>續約要先確認帳戶的可選方案。公開頁列出 4G 用戶可查青春同行指定 30 個月優惠；5G 用戶不能直接套用。666 服務可續約，特定 Netflix 禮仍需確認。</p><div class="box">若舊約剩 2 個月再續 24 個月，實際可能承諾 26 個月。原有訂閱、VIP 領券與電信門號資格分別查核。</div>${refs('renew senior youth vip')}${btn('profile', '設定 4G／5G 續約', 'btn')}${btn('migration', '已有訂閱怎麼轉？', 'link')}`,
+  );
+}
+function order(id) {
+  const q = quote(s, findOffer(id));
+  if (!usable(q)) {
+    detail(id);
+    return;
+  }
+  modal(
+    '確認組合（示範）',
+    `<h3>${nameOf(q.o)}</h3>${kv('申辦方式', people[s.who])}${kv('合約', q.o.term + ' 個月')}${kv('合約純月租', money(q.o.fee * q.o.term))}${kv('含訂閱合計', money(q.total))}<div class="box">${q.o.detail}<br>${promoHint()}。${q.o.kind === 'fr' ? '期滿每月續收 $199，提早終止可能需付補貼。' : ''}${q.used.map((k) => services[k].help).join(' ')}</div>${refs(q.o.ref + (isRenew(s) ? ' renew' : ''))}${check('ack', '已了解約期與優惠條件，本次只做模擬', false)}<button class="btn" id="confirm" data-go="done:${id}" disabled>完成模擬</button>`,
+  );
+  $('ack').onchange = () => ($('confirm').disabled = !$('ack').checked);
+}
+function done(id) {
+  modal(
+    '已完成模擬',
+    `<p>已選 ${nameOf(findOffer(id))}。沒有送件、扣款或變更訂閱。</p>${btn('close', '回到比較', 'btn')}`,
+  );
+}
+function changed(keep = false) {
+  if (!keep) close();
+  active = true;
+  example = false;
+  selectedOffer = '';
+  reply = '';
+  render();
+  if (!keep) move(variant === 'A' ? 'assistant' : 'advisorGrid');
+}
+function question(raw) {
+  const t = raw.toLowerCase().normalize('NFKC').replace(/\s/g, '');
+  if (!t) return;
+  const ids = Object.keys(services).filter((k, i) =>
+    [
+      /youtube|yt|油管/,
+      /spotify|音樂/,
+      /netflix|網飛/,
+      /friday|遠傳影音/,
+      /icloud/,
+      /googleone|googleai/,
+      /chatgpt|gemini/,
+      /kkbox/,
+    ][i].test(t),
+  );
+  const gb = t.match(/(\d+(?:\.\d)?)gb/),
+    rent = t.match(/(?:月租|月付|月費|每月繳)\$?(\d+)/),
+    term = t.match(/(?:綁約?|合約|約期)(12|24|30)個?月/),
+    budget = t.match(/(?:預算|上限)(\d+)/);
+  const inputMode = /攜碼|新辦|新申辦|續約|月租|幫我算|我要|訂了|我有|我訂|想訂|預算/.test(t) || gb || term;
+  const months = t.includes('半年') ? 6 : t.match(/訂(?:閱)?(1|3|6|12|18|24)個月/)?.[1];
+  const transfer = /沿用|轉移|取消|付款方式|已經有|重複/.test(t);
+  if (/幣|刷卡|信用卡/.test(t))
+    reply =
+      '遠傳幣折抵券每月最高兌換 $150，折抵的金額不再計卡片回饋。VIP 影音券另查資格。' +
+      btn('wallet', '試算本期實付', 'link');
+  else if (transfer && !inputMode)
+    reply = services[ids[0] || serviceIDs()[0] || 'yt'].help + btn('migration', '查看轉移步驟與來源', 'link');
+  else if (/續約/.test(t) && !/[45]g/.test(t))
+    reply =
+      '要區分現在使用 4G 或 5G。588 的續約限 4G，599 新辦優惠不直接套入。' +
+      btn('profile', '選擇目前門號', 'link');
+  else if (inputMode || ids.length || months) {
+    if (+(rent?.[1] || 0) > 99999 || +(gb?.[1] || 0) > 999 || +(budget?.[1] || 0) > 99999) {
+      reply = '數值超出試算範圍，請改用「我的條件」設定。';
+    } else {
+      if (rent) s.fee = +rent[1];
+      if (gb) s.gb = +gb[1];
+      if (term) s.term = +term[1];
+      if (budget) s.budget = +budget[1];
+      if (t.includes('攜碼')) s.who = 'port';
+      else if (/新申?辦/.test(t)) s.who = 'new';
+      else if (t.includes('續約')) s.who = t.includes('4g') ? 'old4' : 'old5';
+      if (ids.length) {
+        if (!/加上|再加|另外|也有/.test(t)) s.subs = {};
+        for (const id of ids) {
+          s.subs[id] = entry(id);
+          if (/家庭/.test(t) && id === 'sp') s.subs[id] = entry(id, 4);
+          if (id === 'yt' && /家庭|ios/.test(t))
+            s.subs[id] = entry(id, (t.includes('家庭') ? 2 : 0) + (t.includes('ios') ? 1 : 0));
+          if (id === 'nf' && /標準|高級/.test(t)) s.subs[id] = entry(id, t.includes('高級') ? 2 : 1);
+          if (/想訂|準備訂/.test(t)) s.subs[id].status = 'want';
+        }
+      }
+      if (months) Object.values(s.subs).forEach((x) => (x.months = +months));
+      example = false;
+      active = true;
+      selectedOffer = '';
+      const q = best(s);
+      reply =
+        `已套用：${people[s.who]}、${s.gb} GB、月租 ${money(s.fee)}、${subText()}${months ? '（只訂 ' + months + ' 個月）' : ''}。` +
+        (q
+          ? `${nameOf(q.o)} 比同資費自行訂閱，${q.o.term} 個月${signed(q.save)}。${advice(q)}`
+          : '本頁尚無符合條件的公開組合。') +
+        (transfer ? btn('migration', '查看轉移條件', 'link') : '');
+    }
+  } else
+    reply =
+      '這題沒有足夠資料。可輸入「我想攜碼，月租 599，訂 YouTube 和 Spotify」，或直接查活動條款。' +
+      btn('library', '查詢官網資料', 'link');
+  render();
+  document.querySelector('.answerBox').scrollIntoView({ block: 'nearest' });
+}
+function guide() {
+  modal(
+    'A/B 體驗測試',
+    `<p>目標：你要攜碼，月租 $599，月用 20 GB，已訂 YouTube Android 個人版 $199。用 24 個月合約查出搭售月均、整約省額，以及原帳號該如何處理。</p><div class="box small">每次開始會重設為同一份範例。做完後按「回答」，記錄耗時、操作次數與答對題數。建議不同受測者交錯先測 A 或 B。結果只留在此頁，重整清除。</div>${['A', 'B'].map((v) => btn('trial:' + v, '開始 ' + v + ' · ' + (v === 'A' ? '資費頁' : 'AI 專頁'), 'btn')).join('')}${results.map((r) => kv(r.mode + ' · ' + r.time + ' 秒', `${r.count} 次操作 · 答對 ${r.score}/3`)).join('')}${results.length ? btn('erase', '清除本頁測試結果', 'link') : ''}`,
+  );
+}
+function finishTask() {
+  if (!task) return;
+  const r = { mode: task.mode, time: Math.round((performance.now() - task.start) / 100) / 10, count: task.count };
+  modal(
+    '你的試算結果',
+    `<form id="testForm">${field('monthly', '搭售後平均每月總額', 0, 99999, '元')}${field('saving', '同資費比較，24 個月省多少？', 0, 99999, '元')}${select('way', '既有 Google Play 訂閱怎麼處理？', ['請選擇', '什麼都不用改', '原帳號確認改遠傳代收', '刪除帳號再訂一次'], 0)}<button class="btn">記錄這次測試</button></form>`,
+  );
+  $('testForm').onsubmit = (e) => {
+    e.preventDefault();
+    r.score =
+      Number(+$('monthly').value === 648) + Number(+$('saving').value === 3600) + Number($('way').value === '2');
+    results.push(r);
+    stopTask();
+    stack = [['guide']];
+    guide();
+  };
+}
+function stopTask() {
+  task = null;
+  $('trial').hidden = true;
+  document.body.classList.remove('testing');
+}
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'ask') {
+    e.preventDefault();
+    question($('query').value);
+  }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const [key, id] = b.dataset.go?.split(':') || [];
+  if (task && !['finishTask', 'stopTask', 'trial'].includes(key) && !$('testForm')) task.count++;
+  if (!key) return;
+  switch (key) {
+    case 'mode':
+      if (task) return toast('測試中；請先完成或結束本次測試。');
+      version(id);
+      break;
+    case 'close':
+      close();
+      break;
+    case 'back':
+      back();
+      break;
+    case 'reset':
+      s = initial();
+      example = true;
+      active = variant === 'A';
+      selectedOffer = '';
+      reply = '';
+      render();
+      break;
+    case 'start':
+      active = !active;
+      selectedOffer = '';
+      render();
+      if (active) move('assistant');
+      else move('catalog');
+      break;
+    case 'explore': {
+      const o = findOffer(id),
+        alt = quote({ ...s, term: o.term }, o),
+        q = target();
+      stack.push(['explore', id]);
+      modal(
+        '不同約期，先看承諾',
+        `<p>維持同一組訂閱與用量。以下是各自合約內的月均支出，短約到期後價格未知。</p>` +
+          [q, alt]
+            .map(
+              (a) =>
+                `<div class="box"><strong>${nameOf(a.o)} · ${a.o.term} 個月</strong>${kv('月均含訂閱', money(a.avg))}${kv('合約內共付', money(a.total))}<small>${a.o.detail}</small></div>`,
+            )
+            .join('') +
+          btn('applyTerm:' + id, '用 ' + o.term + ' 個月看明細', 'btn') +
+          btn('close', '保留目前約期', 'link'),
+      );
+      break;
+    }
+    case 'applyTerm':
+      s.term = findOffer(id).term;
+      selectedOffer = id;
+      reply = '';
+      active = true;
+      render();
+      stack = [['detail', id]];
+      detail(id);
+      break;
+    case 'fit': {
+      close();
+      focusGroup = id;
+      active = true;
+      selectedOffer = '';
+      reply = '';
+      const candidates = ranked(s).filter((q) => q.o.group === id),
+        q = candidates.find(usable);
+      if (q) {
+        selectedOffer = q.o.id;
+        render();
+        move('assistant');
+      } else {
+        render();
+        visit('gifts', id);
+      }
+      break;
+    }
+    case 'quick':
+      if(!active && example) s.subs = { [id]: entry(id) };
+      else if(s.subs[id]) delete s.subs[id];
+      else s.subs[id]=entry(id);
+      active = true;
+      selectedOffer = '';
+      reply = '';
+      render();
+      move('assistant');
+      break;
+    case 'toggle':
+    case 'remove': {
+      if (id === 'ai' && !s.subs.ai) {
+        visit('sub', 'ai');
+        break;
+      }
+      if (s.subs[id]) delete s.subs[id];
+      else s.subs[id] = entry(id);
+      const inside = pop.open && stack.at(-1)?.[0] === 'more';
+      if (key === 'remove') {
+        changed();
+        break;
+      }
+      example = false;
+      selectedOffer = '';
+      reply = '';
+      active = true;
+      const before = b.getBoundingClientRect().top;
+      render();
+      if (inside) more();
+      else {
+        const next = document.querySelector(`[data-go="toggle:${id}"]`);
+        if (next) {
+          scrollBy({ top: next.getBoundingClientRect().top - before, behavior: 'instant' });
+          next.focus({ preventScroll: true });
+        }
+      }
+      break;
+    }
+    case 'recalc':
+      changed();
+      break;
+    case 'demo':
+      Object.assign(s, { who: 'old5', gb: 21.4, fee: 799 });
+      changed();
+      break;
+    case 'four':
+      s.four = true;
+      s.term = 24;
+      active = true;
+      selectedOffer = '';
+      render();
+      showCompare = true;
+      render();
+      move('allDeals');
+      break;
+    case 'compare':
+      showCompare = true;
+      render();
+      move('allDeals');
+      break;
+    case 'dismissCompare':
+      showCompare = false;
+      render();
+      move(variant === 'A' ? 'catalog' : 'advisorGrid');
+      break;
+    case 'term':
+      s.term = +id;
+      selectedOffer = '';
+      reply = '';
+      render();
+      move('allDeals');
+      break;
+    case 'prompt':
+      question(['訂閱可以沿用嗎？', '如果我只訂半年？', '遠傳幣怎麼用？'][+id]);
+      break;
+    case 'dismiss':
+      reply = '';
+      render();
+      break;
+    case 'trial':
+      close();
+      s = initial();
+      active = false;
+      example = true;
+      version(id);
+      task = { mode: id, start: performance.now(), count: 0 };
+      $('trial').hidden = false;
+      $('trial').innerHTML = `<b>${id} 測試中</b>${btn('finishTask', '回答', 'purple')}${btn('stopTask', '結束')}`;
+      break;
+    case 'finishTask':
+      finishTask();
+      break;
+    case 'stopTask':
+      stopTask();
+      break;
+    case 'erase':
+      results = [];
+      guide();
+      break;
+    default:
+      visit(key, id);
+  }
+});
+render();
+</script></body></html>
